@@ -1,6 +1,7 @@
 (() => {
   const eventNames = {
     ctaClick: 'fc_quote_cta_clicked',
+    emailClick: 'fc_email_clicked',
     formStart: 'fc_quote_form_started',
     pricingView: 'fc_pricing_viewed',
     proofView: 'fc_proof_viewed',
@@ -41,6 +42,11 @@
     if (!link) return;
 
     const href = link.getAttribute('href') || '';
+    if (href.startsWith('mailto:')) {
+      track(eventNames.emailClick, {}, 'email-clicked');
+      return;
+    }
+
     const isQuoteLink = href === '#quote' || href.endsWith('/#quote') || href.endsWith('/custom-id-card-holders/#quote');
     const ctaName = link.dataset.trackCta;
 

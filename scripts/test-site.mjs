@@ -336,6 +336,7 @@ function testTrackingAndConsent() {
   }
   for (const eventName of [
     'fc_quote_cta_clicked',
+    'fc_email_clicked',
     'fc_quote_form_started',
     'fc_pricing_viewed',
     'fc_proof_viewed',
@@ -364,6 +365,9 @@ function testForms() {
 
     if (!/data-netlify=["']true["']/i.test(html)) fail(`${rel}: lead form must keep data-netlify="true"`);
     if (!/netlify-honeypot=["']bot-field["']/i.test(html)) fail(`${rel}: lead form must keep the Netlify honeypot`);
+    if (!/enctype=["']multipart\/form-data["']/i.test(html) || !html.includes('name="logo_file"')) {
+      fail(`${rel}: lead form must accept a logo upload`);
+    }
     if (!html.includes('js/lead-form.js')) fail(`${rel}: lead form page must load js/lead-form.js`);
 
     for (const field of requiredFields) {
@@ -405,6 +409,7 @@ function testCriticalContentAndCtas() {
     [eventBadges, 'event badge holders page', '/blog/event-badge-holder-checklist'],
     [checklist, 'event checklist blog page', 'Quick version to send with an enquiry'],
     [checklist, 'event checklist blog page', '/custom-id-card-holders/#quote'],
+    [custom, 'custom ID card holders page', 'A sample holder is &pound;5 plus postage'],
     [homepage, 'homepage', '£5.50 per unit'],
     [llms, 'llms.txt', 'https://fusion-creations.com/blog/event-badge-holder-checklist'],
   ];

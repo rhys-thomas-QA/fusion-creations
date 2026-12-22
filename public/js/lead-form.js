@@ -52,6 +52,17 @@
     if (pageUrl) pageUrl.value = window.location.href;
     if (referrer) referrer.value = referrerValue;
 
+    // Netlify rejects submissions over 8 MB, so catch large files before sending.
+    const fileInputs = [...form.querySelectorAll('input[type="file"]')];
+    const checkFileSize = () => {
+      const total = fileInputs.reduce((sum, input) => sum + (input.files[0]?.size || 0), 0);
+      const message = total > 7 * 1024 * 1024
+        ? 'This is over 7 MB. Please choose a smaller file, or send the form without it and email the file to me.'
+        : '';
+      fileInputs.forEach((input) => input.setCustomValidity(input.files.length ? message : ''));
+    };
+    fileInputs.forEach((input) => input.addEventListener('change', checkFileSize));
+
     form.addEventListener('submit', () => {
       const email = form.querySelector('input[name="email"]')?.value.trim().toLowerCase();
       if (!email || !window.fcHasMarketingConsent?.()) return;
