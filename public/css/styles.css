@@ -165,6 +165,8 @@ html {
 }
 
 .canvas-container {
+  min-width: 0;
+  max-width: 100%;
   background: repeating-conic-gradient(#1a1a24 0% 25%, #111118 0% 50%) 50% / 20px 20px;
 }
 
@@ -269,8 +271,8 @@ html {
 
 #three-container {
   width: 400px;
-  height: 560px;
   max-width: 100%;
+  aspect-ratio: 400 / 560;
   cursor: grab;
 }
 
