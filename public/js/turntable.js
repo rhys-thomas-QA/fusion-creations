@@ -1,6 +1,8 @@
 (() => {
   const TOTAL_FRAMES = 144;
   const PRELOAD_RADIUS = 3;
+  // Phones use every third frame to save data.
+  const PHONE_FRAME_STEP = 3;
   const OFFSETS = [0, 12, -12];
 
   const section = document.getElementById('portfolio');
@@ -8,8 +10,8 @@
   if (!section || !images.length) return;
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const smallScreen = window.matchMedia('(max-width: 768px)').matches;
-  if (prefersReducedMotion || smallScreen) return;
+  const phoneLayout = window.matchMedia('(max-width: 768px)');
+  if (prefersReducedMotion) return;
 
   const turntables = Array.from(images).map((img, index) => ({
     img,
@@ -44,7 +46,7 @@
     const frameIndex = normaliseIndex(index);
     const frame = getFrame(t, frameIndex);
     t.targetFrame = frameIndex;
-    preloadNearbyFrames(t, frameIndex);
+    if (!phoneLayout.matches) preloadNearbyFrames(t, frameIndex);
 
     if (frameIndex === t.currentFrame) return;
 
@@ -61,7 +63,33 @@
     };
   }
 
+  // On phones the holders are stacked, so each one turns as it crosses the
+  // screen and faces forward when it reaches the middle.
+  function showPhoneFrames() {
+    const windowH = window.innerHeight;
+
+    turntables.forEach((t) => {
+      const rect = t.img.getBoundingClientRect();
+      if (rect.top > windowH * 1.25 || rect.bottom < 0) return;
+
+      if (!t.phoneFramesRequested) {
+        t.phoneFramesRequested = true;
+        for (let i = 0; i < TOTAL_FRAMES; i += PHONE_FRAME_STEP) getFrame(t, i);
+      }
+
+      const progress = (windowH - rect.top) / (windowH + rect.height);
+      const clamped = Math.max(0, Math.min(1, progress));
+      const lastStep = TOTAL_FRAMES / PHONE_FRAME_STEP - 1;
+      showFrame(t, Math.min(lastStep, Math.round(clamped * TOTAL_FRAMES / PHONE_FRAME_STEP)) * PHONE_FRAME_STEP);
+    });
+  }
+
   function onScroll() {
+    if (phoneLayout.matches) {
+      showPhoneFrames();
+      return;
+    }
+
     const rect = section.getBoundingClientRect();
     const windowH = window.innerHeight;
     const progress = 1 - (rect.bottom / (windowH + rect.height));
