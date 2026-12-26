@@ -10,8 +10,19 @@
 @font-face {
   font-family: "Schibsted Fallback";
   src: local("Arial");
-  size-adjust: 103%;
+  font-weight: 400 500;
+  size-adjust: 102.6%;
   ascent-override: 94%;
+  descent-override: 25%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Schibsted Fallback";
+  src: local("Arial Bold"), local("Arial");
+  font-weight: 600 900;
+  size-adjust: 100.8%;
+  ascent-override: 95%;
   descent-override: 25%;
   line-gap-override: 0%;
 }
@@ -175,6 +186,15 @@ h1, h2 { letter-spacing: -0.03em; }
 .btn--line { background: transparent; color: inherit; box-shadow: inset 0 0 0 1.5px currentColor; }
 .btn:active { transform: scale(0.97); }
 
+/* These show their own press, so the browser's tap flash and long-press selection aren't needed. */
+.btn, #menu-toggle, .client-picker button, .faq summary {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#menu-toggle:active, .faq summary:active { opacity: 0.6; }
+
 .text-link, .prose a {
   color: inherit;
   text-decoration: underline;
@@ -197,6 +217,11 @@ h1, h2 { letter-spacing: -0.03em; }
   flex-wrap: wrap;
   align-items: center;
   gap: 12px 24px;
+}
+
+@media (max-width: 420px) {
+  .actions { column-gap: 14px; }
+  .actions .btn { padding-inline: 20px; }
 }
 
 /* Lists of facts, instead of boxes */
@@ -306,7 +331,7 @@ a.block :is(h2, h3) { text-decoration: underline; text-decoration-thickness: 1px
   width: 100%;
   height: 100%;
   opacity: 0;
-  transition: opacity 420ms ease;
+  transition: opacity 300ms ease;
 }
 
 /* The new photo comes up over the old one, so the desk never goes fully dark. */
@@ -331,7 +356,7 @@ a.block :is(h2, h3) { text-decoration: underline; text-decoration-thickness: 1px
 }
 
 .photo-top__copy { width: min(43vw, 620px); margin-block: auto; }
-.photo-top h1 { font-size: clamp(2.6rem, 5vw, 5.2rem); font-weight: 700; line-height: 0.98; letter-spacing: -0.035em; }
+.photo-top h1 { font-size: clamp(2.6rem, 5vw, 4.6rem); font-weight: 700; line-height: 0.98; letter-spacing: -0.035em; }
 .photo-top__copy > p { max-width: 38ch; margin-top: 24px; font-size: 1.2rem; line-height: 1.5; }
 .photo-top__copy .actions { margin-top: 30px; }
 .photo-top--long h1 { font-size: clamp(2.3rem, 3.9vw, 4rem); }
@@ -352,6 +377,7 @@ a.block :is(h2, h3) { text-decoration: underline; text-decoration-thickness: 1px
 }
 .client-picker b { display: block; font-weight: 500; }
 .client-picker span { font-size: 0.95rem; }
+.client-picker button:active { color: #fff; }
 .client-picker [aria-pressed="true"] { border-color: #fff; color: #fff; }
 
 @media (hover: hover) and (pointer: fine) {

@@ -223,6 +223,25 @@
 
     controls.addEventListener('start', () => { controls.autoRotate = false; });
 
+    // OrbitControls blocks page scrolling on touch screens. There, a sideways swipe
+    // turns the holder and an up or down swipe scrolls the page as normal.
+    const canvas = renderer.domElement;
+    const up = new THREE.Vector3(0, 1, 0);
+    let lastX = null;
+    canvas.style.touchAction = 'pan-y';
+    canvas.addEventListener('pointerdown', (event) => {
+      const isTouch = event.pointerType === 'touch';
+      controls.enabled = !isTouch;
+      lastX = isTouch ? event.clientX : null;
+    }, { capture: true });
+    canvas.addEventListener('pointermove', (event) => {
+      if (event.pointerType !== 'touch' || lastX === null) return;
+      controls.autoRotate = false;
+      camera.position.applyAxisAngle(up, (lastX - event.clientX) * 0.012);
+      lastX = event.clientX;
+    });
+    ['pointerup', 'pointercancel'].forEach((name) => canvas.addEventListener(name, () => { lastX = null; }));
+
     // =============================================
     // MATERIALS
     // =============================================

@@ -1,15 +1,13 @@
 // Browser checks for the site. Starts its own local server.
 // Usage: npm run test:browser -- --only=home
-import fs from 'node:fs';
-import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
+import { createSiteServer } from './preview.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const publicDir = path.join(root, 'public');
 const only = process.argv.find((arg) => arg.startsWith('--only='))?.slice(7).toLowerCase() || '';
 const PARALLEL = Math.min(8, Math.max(2, Math.floor(os.cpus().length / 2)));
 
@@ -39,21 +37,9 @@ const FILES = {
   '/production-details/': 'production-details/index.html',
   '/production-details/received/': 'production-details/received/index.html',
 };
-const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2', '.glb': 'model/gltf-binary', '.pdf': 'application/pdf' };
-
 // The site before the redesign, used to prove that content and forms are unchanged.
 const BASELINE = '5a8b78d';
 const before = (route) => execFileSync('git', ['show', `${BASELINE}:public/${FILES[route]}`], { cwd: root, encoding: 'utf8', maxBuffer: 1e8 });
-
-const server = http.createServer((req, res) => {
-  const route = decodeURIComponent(new URL(req.url, 'http://x').pathname);
-  const file = [route, `${route}.html`, `${route}/index.html`]
-    .map((name) => path.join(publicDir, name))
-    .find((name) => name.startsWith(publicDir) && fs.existsSync(name) && fs.statSync(name).isFile());
-  if (!file) { res.writeHead(404).end(); return; }
-  res.writeHead(200, { 'content-type': TYPES[path.extname(file)] || 'application/octet-stream' });
-  fs.createReadStream(file).pipe(res);
-});
 
 const tests = [];
 function test(name, options, run) {
@@ -98,7 +84,7 @@ const readText = (doc) => {
 };
 
 for (const [label, route] of Object.entries(PAGES)) {
-  for (const width of [390, 1440]) {
+  for (const width of [360, 390, 768, 1024, 1280, 1440, 1920]) {
     test(`${label}: no sideways scroll at ${width}`, { path: route, width }, async (page) => {
       const extra = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
       check(extra <= 0, `page is ${extra}px too wide`);
@@ -238,6 +224,38 @@ test('home designer fallback without 3D', { path: HOME, before: noWebGl }, async
   check((await page.inputValue('#message')).includes('#E8502A'), 'the design was not carried into the form');
 });
 test('home designer fallback when 3D files are blocked', { path: HOME, before: (context) => context.route(/three/, (route) => route.abort()) }, fallbackWorks);
+test('home designer lets phones scroll', { path: HOME, width: 390, height: 844, touch: true }, async (page) => {
+  await openDesigner(page);
+  const touch = await page.context().newCDPSession(page);
+  // Drags a finger from the middle of an element and returns how far the page moved.
+  const swipe = async (selector, x, y) => {
+    await page.locator(selector).evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    const box = await page.locator(selector).boundingBox();
+    const from = [box.x + box.width / 2, box.y + box.height / 2];
+    const start = await page.evaluate(() => scrollY);
+    const send = (type, step) => touch.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: from[0] + (x * step) / 10, y: from[1] + (y * step) / 10 }] });
+    await send('touchStart', 0);
+    for (let step = 1; step <= 10; step += 1) {
+      await send('touchMove', step);
+      await page.waitForTimeout(16);
+    }
+    await send('touchEnd');
+    await page.waitForTimeout(150);
+    return page.evaluate((y0) => scrollY - y0, start);
+  };
+  const plain = await swipe('#designer h2', 0, -200);
+  check(plain > 100, `the test swipe does not work (${plain}px over plain text)`);
+  const holder = await swipe('#three-container canvas', 0, -200);
+  check(holder > 100, `swiping up over the holder moved the page ${holder}px`);
+  const look = () => page.locator('#three-container').screenshot();
+  await page.locator('#three-container canvas').evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  const sideways = await swipe('#three-container canvas', -120, 0);
+  check(Math.abs(sideways) < 5, 'a sideways swipe scrolled the page');
+  await page.waitForTimeout(2000); // It eases to a stop.
+  const first = await look();
+  await page.waitForTimeout(300);
+  check(first.equals(await look()), 'the holder kept spinning after it was touched');
+});
 test('home designer large logo', { path: HOME }, async (page) => {
   await openDesigner(page);
   await page.setInputFiles('#logo-upload', { name: 'big.png', mimeType: 'image/png', buffer: Buffer.alloc(5 * 1024 * 1024 + 1) });
@@ -395,6 +413,8 @@ async function runTest(browser, origin, { name, options, run }) {
     viewport: { width: options.width, height: options.height },
     reducedMotion: options.reducedMotion ? 'reduce' : 'no-preference',
     javaScriptEnabled: options.javaScript,
+    hasTouch: Boolean(options.touch),
+    isMobile: Boolean(options.touch),
   });
   if (options.cookies === 'answered') {
     await context.addInitScript(() => localStorage.setItem('fc_cookie_consent', JSON.stringify({ status: 'rejected', updatedAt: Date.now(), version: 2 })));
@@ -420,6 +440,7 @@ async function runTest(browser, origin, { name, options, run }) {
   }
 }
 
+const server = createSiteServer();
 await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
 const origin = `http://127.0.0.1:${server.address().port}`;
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
