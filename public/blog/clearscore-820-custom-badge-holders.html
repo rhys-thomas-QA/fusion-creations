@@ -122,74 +122,74 @@
     </div>
   </header>
 
-  <main id="main" class="pt-32 pb-24">
-    <article class="max-w-3xl mx-auto px-4 sm:px-6">
+  <main id="main" class="pt-8 pb-24">
+    <article class="wrap max-w-4xl">
       <!-- Header -->
-      <div class="mb-12">
-        <a href="/blog/" class="text-link">Back to Blog</a>
-        <p class="text-text-subtle text-sm mb-2">Case Study</p>
-        <h1 class="text-3xl sm:text-4xl font-bold mb-4 tracking-tight leading-tight">How We Delivered 820 Custom Badge Holders to ClearScore in 6 Weeks</h1>
-        <p class="text-text-subtle text-sm">By Rhys, Fusion Creations &middot; March 2026</p>
+      <div class="mb-10">
+        <a href="/blog/" class="text-link text-link--tall mb-4">Back to Blog</a>
+        <p class="text-text-muted mb-2">Case Study</p>
+        <h1 class="text-4xl sm:text-5xl font-bold mb-5 leading-[1.05]">How We Delivered 820 Custom Badge Holders to ClearScore in 6 Weeks</h1>
+        <p class="text-text-muted">By Rhys, Fusion Creations &middot; March 2026</p>
       </div>
 
       <!-- Hero image -->
-      <div class="mb-12 bg-card rounded-xl border border-border p-6 flex justify-center">
-        <img src="../img/holder-rotation-cs/frame_072.webp" alt="ClearScore custom badge holder with white logo" class="max-h-96 object-contain" width="800" height="800" loading="lazy">
+      <div class="mb-12">
+        <img src="../img/desk-clearscore-1000.webp" srcset="../img/desk-clearscore-1000.webp 1000w, ../img/desk-clearscore-1700.webp 1700w" sizes="(max-width: 899px) 333px, 896px" alt="Orange ClearScore holder with raised wavy ridges, on a dark desk under a lamp" class="w-full aspect-[4/3] object-cover object-[50%_47%]" width="1000" height="1500" fetchpriority="high" decoding="async">
       </div>
 
       <!-- Content -->
-      <div class="prose-custom space-y-6 text-text-muted text-lg leading-relaxed">
+      <div class="prose mx-auto">
 
-        <h2 class="text-2xl font-bold text-text-primary mt-12 mb-4">How It Started</h2>
+        <h2>How It Started</h2>
         <p>It started with a single holder. I'd made a custom ID card holder for ClearScore's CEO as a freebie to show what was possible. He liked it enough to pass it along to his Chief of Staff, who got in touch about a much bigger project: their upcoming summer event.</p>
         <p>ClearScore were hosting a major company event with around 400 employees and 400 external partners. They wanted every single person to have a fully personalised badge holder with ClearScore branding. Each division had its own colour: turquoise for the Car Mission (DriveScore and car finance), red for Open Banking, and orange for the rest of ClearScore. All with white logo and text.</p>
 
-        <h2 class="text-2xl font-bold text-text-primary mt-12 mb-4">820 Unique Designs</h2>
+        <h2>820 Unique Designs</h2>
         <p>This wasn't a case of printing 820 identical holders. Every single one was different. I worked with the ClearScore design team and Chief of Staff to put together a detailed spreadsheet of all 820 names and details.</p>
         <p>Employee holders had their name and the area of the business they worked in. Partner holders had their name and their respective company. Some were made for notable guests, including Mo Gawdat, who was guest speaking at the event, and Nigel Morris, co-founder of Capital One and a ClearScore board member.</p>
 
-        <h2 class="text-2xl font-bold text-text-primary mt-12 mb-4">The Production Challenge</h2>
+        <h2>The Production Challenge</h2>
         <p>This was my biggest order at the time, and my process wasn't built for it yet. I copied each person's name into the 3D model, exported the body and the name/logo as separate files, then aligned and merged them in the slicer by hand. For 820 holders, that's a lot of repetitive work.</p>
         <p>Since then, I've built a Python script that ingests a CSV of names, adjusts the font size based on name length so everything fits, modifies the model, and exports a ready-to-print file. I also discovered you can export as a STEP file from Fusion 360, which skips the entire manual alignment step in the slicer. The process is much faster now, but for this job, it was all done the hard way.</p>
 
-        <h2 class="text-2xl font-bold text-text-primary mt-12 mb-4">6 Weeks, Minus Glastonbury</h2>
+        <h2>6 Weeks, Minus Glastonbury</h2>
         <p>By the time the team signed off the designs and final numbers, I had 6 weeks to print everything. To make things more interesting, I was also going to Glastonbury for 6 days right in the middle of the production window.</p>
         <p>In the last 3 weeks I was printing around the clock. I was getting up multiple times in the night to clear the build plate and start the next print. There were last minute additions right up until the night before the event. It was intense, but every holder was ready in time.</p>
 
-        <h2 class="text-2xl font-bold text-text-primary mt-12 mb-4">The Event</h2>
+        <h2>The Event</h2>
         <p>I'll admit I was running on very little sleep by the time the event came around, but the response made it worth it. Several external partners posted photos of their holders on LinkedIn, which was great to see. And the CEO gave a shoutout to the whole company acknowledging the effort that went into making them, which meant a lot.</p>
 
-        <h2 class="text-2xl font-bold text-text-primary mt-12 mb-4">Quick Stats</h2>
+        <h2>Quick Stats</h2>
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 my-8">
-          <div class="bg-card border border-border rounded-lg p-4 text-center">
-            <p class="text-2xl font-bold text-accent">820</p>
-            <p class="text-text-subtle text-sm">Units delivered</p>
+          <div class="panel">
+            <p class="stat">820</p>
+            <p>Units delivered</p>
           </div>
-          <div class="bg-card border border-border rounded-lg p-4 text-center">
-            <p class="text-2xl font-bold text-accent">6</p>
-            <p class="text-text-subtle text-sm">Weeks turnaround</p>
+          <div class="panel">
+            <p class="stat">6</p>
+            <p>Weeks turnaround</p>
           </div>
-          <div class="bg-card border border-border rounded-lg p-4 text-center">
-            <p class="text-2xl font-bold text-accent">820</p>
-            <p class="text-text-subtle text-sm">Unique names</p>
+          <div class="panel">
+            <p class="stat">820</p>
+            <p>Unique names</p>
           </div>
-          <div class="bg-card border border-border rounded-lg p-4 text-center">
-            <p class="text-2xl font-bold text-accent">24/7</p>
-            <p class="text-text-subtle text-sm">Printing schedule</p>
+          <div class="panel">
+            <p class="stat">24/7</p>
+            <p>Printing schedule</p>
           </div>
         </div>
 
-        <h2 class="text-2xl font-bold text-text-primary mt-12 mb-4">What I Learned</h2>
+        <h2>What I Learned</h2>
         <p>This job changed how I work. The manual process of copying names one by one and aligning files in the slicer taught me that I needed proper tooling. The Python script I built afterwards means I can now handle an order like this in a fraction of the time, and the quality is more consistent because there's less room for human error.</p>
         <p>It also proved that fully personalised badge holders at scale are possible with 3D printing. No tooling costs, no minimum batch sizes per design, and one unique holder per person.</p>
 
-        <h2 class="text-2xl font-bold text-text-primary mt-12 mb-4">Want Something Similar?</h2>
+        <h2>Want Something Similar?</h2>
         <p>If your company is planning an event, onboarding new starters, or wants <a href="/custom-id-card-holders/" class="text-link">custom ID card holders</a> for the office, get in touch. The process is much faster now, and I can handle orders from 20 to 5,000+ units. You can preview your own design using our <a href="/#designer" class="text-link">3D designer tool</a>, or <a href="/custom-id-card-holders/#quote" class="text-link">send project details</a> for a free quote.</p>
       </div>
 
       <!-- CTA -->
-      <div class="mt-16 bg-card border border-border rounded-xl p-8 text-center">
-        <h3 class="text-xl font-bold mb-4">Ready to get started?</h3>
+      <div class="panel mt-16 max-w-[64ch] mx-auto">
+        <h3 class="text-2xl font-bold mb-3">Ready to get started?</h3>
         <p class="text-text-muted mb-6">Get a free quote for custom badge holders for your team.</p>
         <a href="/custom-id-card-holders/#quote" class="btn">Get a Quote</a>
       </div>

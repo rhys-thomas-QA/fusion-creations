@@ -244,6 +244,152 @@ test('home designer large logo', { path: HOME }, async (page) => {
   check(/under 5 ?MB/.test(await page.textContent('#logo-info')), 'no message about the size');
 });
 
+for (const [label, action] of [['product', 'Get a Free Mock-up'], ['event', 'Request a Quote']]) {
+  const route = PAGES[label];
+  test(`${label} copy unchanged`, { path: route }, async (page) => {
+    same(await page.evaluate(readHeadings), await onBefore(page, route, readHeadings), 'headings');
+    same(await page.evaluate(readText), await onBefore(page, route, readText), 'text');
+  });
+  for (const [width, height] of [[390, 844], [1280, 680], [1440, 900]]) {
+    test(`${label} actions visible at ${width}`, { path: route, width, height }, async (page) => {
+      const box = await page.locator('main a', { hasText: action }).first().boundingBox();
+      check(box && box.y + box.height <= height, `"${action}" is below the screen (${box && Math.round(box.y + box.height)})`);
+    });
+  }
+  test(`${label} uses photos`, { path: route }, async (page) => {
+    const sources = await page.$$eval('main img', (all) => all.map((el) => el.getAttribute('src')));
+    check(sources.length && !sources.some((src) => /holder-rotation|hero-image/.test(src)), `renders: ${sources.join(', ')}`);
+  });
+}
+test('product form unchanged', { path: PAGES.product }, async (page) => {
+  same(await page.evaluate(readForm), await onBefore(page, PAGES.product, readForm), 'form');
+});
+const readTracking = (doc) => [...(doc || document).querySelectorAll('main [data-track-cta], main [data-track-view]')].map((el) => [el.dataset.trackCta || '', el.dataset.trackLocation || '', el.dataset.trackView || '']);
+test('product tracking unchanged', { path: PAGES.product }, async (page) => {
+  same(await page.evaluate(readTracking), await onBefore(page, PAGES.product, readTracking), 'tracking markers');
+});
+
+for (const label of ['blog list', 'blog clearscore', 'blog amex', 'blog checklist', 'utility thanks', 'utility privacy', 'utility production', 'utility received']) {
+  test(`${label}: text unchanged`, { path: PAGES[label] }, async (page) => {
+    same(await page.evaluate(readText), await onBefore(page, PAGES[label], readText), 'text');
+  });
+}
+for (const label of ['blog clearscore', 'blog amex', 'blog checklist']) {
+  test(`${label}: comfortable line length`, { path: PAGES[label] }, async (page) => {
+    const longest = await page.evaluate(() => {
+      const range = document.createRange();
+      let most = 0;
+      document.querySelectorAll('.prose p').forEach((el) => {
+        const chars = el.textContent.length;
+        range.selectNodeContents(el);
+        const lines = new Set([...range.getClientRects()].map((box) => Math.round(box.bottom / 8))).size;
+        if (lines > 3) most = Math.max(most, chars / lines);
+      });
+      return most;
+    });
+    check(longest > 20 && longest <= 75, `${Math.round(longest)} characters on a line`);
+  });
+}
+for (const client of ['clearscore', 'amex']) {
+  test(`blog ${client}: leads with its desk photo`, { path: PAGES[`blog ${client}`] }, async (page) => {
+    check((await page.locator('main img').first().getAttribute('src')).includes(`desk-${client}`), 'wrong first photo');
+  });
+}
+test('utility production form unchanged', { path: PAGES['utility production'] }, async (page) => {
+  same(await page.evaluate(readForm), await onBefore(page, PAGES['utility production'], readForm), 'form');
+  const small = await page.$$eval('form .field', (all) => all.filter((el) => !document.querySelector(`label[for="${el.id}"]`)?.offsetHeight || el.offsetHeight < 44).map((el) => el.name));
+  check(!small.length, `no visible label, or too small to tap: ${small.join(', ')}`);
+});
+test('utility thanks conversion code unchanged', { path: PAGES['utility thanks'] }, async (page) => {
+  const readScripts = (doc) => [...(doc || document).querySelectorAll('head script:not([src])')].map((el) => el.textContent.replace(/\r/g, '')).filter((text) => /generate_lead|conversion/.test(text));
+  const now = await page.evaluate(readScripts);
+  check(now.length > 0, 'conversion code is missing');
+  same(now, await onBefore(page, PAGES['utility thanks'], readScripts), 'conversion code');
+});
+
+// Runs in the page. With no picture it checks text on plain backgrounds. With a
+// screenshot taken while the text is hidden, it checks text on top of the photo.
+async function findLowContrast(picture) {
+  const channel = (v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
+  const light = ([r, g, b]) => 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+  const ratio = (a, b) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+  const numbers = (colour) => colour.match(/[\d.]+/g).map(Number);
+  let pixels = null;
+  if (picture) {
+    const image = new Image();
+    image.src = `data:image/png;base64,${picture}`;
+    await image.decode();
+    const canvas = Object.assign(document.createElement('canvas'), { width: image.width, height: image.height });
+    pixels = canvas.getContext('2d', { willReadFrequently: true });
+    pixels.drawImage(image, 0, 0);
+  }
+  const onPhoto = (el) => el.closest('.photo-top') || el.closest('.site-header--photo.is-top');
+  const plainBackground = (el) => {
+    for (let at = el; at; at = at.parentElement) {
+      const [r, g, b, a = 1] = numbers(getComputedStyle(at).backgroundColor);
+      if (a > 0.99) return [r, g, b];
+    }
+    return [255, 255, 255];
+  };
+  const bad = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) {
+    const el = walker.currentNode.parentElement;
+    const words = walker.currentNode.textContent.trim();
+    if (!words || !el.checkVisibility() || el.closest('script, style, noscript, .skip-link, option')) continue;
+    const photo = onPhoto(el) && !el.closest('.btn');
+    if (Boolean(pixels) !== Boolean(photo)) continue;
+    const text = light(numbers(el.dataset.colour || getComputedStyle(el).color));
+    let behind = light(plainBackground(el));
+    if (pixels) {
+      const range = document.createRange();
+      range.selectNodeContents(walker.currentNode);
+      const box = range.getBoundingClientRect();
+      if (box.bottom > innerHeight || box.top < 0) continue;
+      const { data } = pixels.getImageData(box.x, box.y, Math.max(1, box.width), Math.max(1, box.height));
+      const all = [];
+      for (let i = 0; i < data.length; i += 16) all.push(light([data[i], data[i + 1], data[i + 2]]));
+      behind = all.sort((a, b) => a - b)[Math.floor(all.length * 0.98)]; // Ignores single bright specks.
+    }
+    const value = ratio(text, behind);
+    if (value < 4.5) bad.push(`"${words.slice(0, 40)}" ${value.toFixed(1)}`);
+  }
+  return bad;
+}
+for (const [label, route] of Object.entries(PAGES)) {
+  for (const width of [390, 1440]) {
+    test(`${label}: contrast at ${width}`, { path: route, width, height: 1000 }, async (page) => {
+      await page.evaluate(() => document.querySelectorAll('details').forEach((el) => { el.open = true; }));
+      let bad = await page.evaluate(findLowContrast);
+      if (await page.locator('.photo-top').count()) {
+        await page.evaluate(() => document.querySelectorAll('.photo-top *, .site-header *').forEach((el) => { el.dataset.colour = getComputedStyle(el).color; }));
+        await page.addStyleTag({ content: '.photo-top *, .site-header * { color: transparent !important; transition: none !important; }' });
+        bad = bad.concat(await page.evaluate(findLowContrast, (await page.screenshot()).toString('base64')));
+      }
+      check(!bad.length, bad.join('; '));
+    });
+    test(`${label}: layout shift at ${width}`, {
+      path: route,
+      width,
+      before: async (context) => {
+        await context.route(/\.(webp|jpg|png|woff2)/, async (request) => {
+          await new Promise((resolve) => setTimeout(resolve, 500));
+          await request.continue();
+        });
+        await context.addInitScript(() => {
+          window.moved = 0;
+          new PerformanceObserver((list) => list.getEntries().forEach((entry) => { window.moved += entry.value; })).observe({ type: 'layout-shift', buffered: true });
+        });
+      },
+    }, async (page) => {
+      await page.evaluate(() => document.fonts.ready);
+      await page.waitForTimeout(200);
+      const moved = await page.evaluate(() => window.moved);
+      check(moved < 0.1, `page moved by ${moved.toFixed(3)}`);
+    });
+  }
+}
+
 async function runTest(browser, origin, { name, options, run }) {
   const context = await browser.newContext({
     viewport: { width: options.width, height: options.height },

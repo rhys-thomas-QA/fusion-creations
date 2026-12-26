@@ -227,7 +227,7 @@
 
   <link rel="preload" as="font" href="../fonts/schibsted-grotesk.woff2" type="font/woff2" crossorigin>
   <link rel="icon" href="../img/favicon.png" type="image/png">
-  <link rel="preload" as="image" href="../img/hero-image.webp" type="image/webp">
+  <link rel="preload" as="image" href="../img/desk-amex-1700.webp" imagesrcset="../img/desk-amex-1000.webp 1000w, ../img/desk-amex-1700.webp 1700w" imagesizes="(max-width: 899px) 333px, 82vw" type="image/webp" fetchpriority="high">
   <link rel="stylesheet" href="../css/tailwind.css?v=20261226-1">
   <link rel="stylesheet" href="../css/styles.css?v=20261226-1">
 </head>
@@ -254,52 +254,39 @@
   </header>
 
   <main id="main">
-    <section class="relative min-h-[88vh] flex items-center overflow-hidden">
-      <div class="absolute inset-0">
-        <picture>
-          <source srcset="../img/hero-image.webp" type="image/webp">
-          <img src="../img/hero-image-fallback.jpg" alt="Custom 3D printed ID card holders for businesses" class="w-full h-full object-cover" width="1600" height="744" fetchpriority="high" decoding="async">
-        </picture>
-        <div class="absolute inset-0 bg-gradient-to-r from-page via-page/80 to-page/40 md:from-page md:via-page/70 md:to-transparent"></div>
+    <section class="photo-top photo-top--long">
+      <div class="photo-top__photo">
+        <img class="is-on" src="../img/desk-amex-1700.webp" srcset="../img/desk-amex-1000.webp 1000w, ../img/desk-amex-1700.webp 1700w" sizes="(max-width: 899px) 333px, 82vw" width="1700" height="2550" alt="Navy American Express holder with a carved wave pattern, on a dark desk under a lamp" fetchpriority="high">
       </div>
-
-      <div class="relative z-10 wrap py-32 text-center md:text-left">
-        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.1] tracking-tight mb-8 gradient-heading">
-          Custom ID Card &amp; Badge Holders for UK Teams and Events
-        </h1>
-        <p class="text-text-muted text-lg sm:text-xl max-w-2xl mb-10 mx-auto md:mx-0 leading-relaxed">
-          ID card holders made around your logo, colours, names, and event details. Useful for staff badges, conferences, onboarding, visitor passes, and team days across the UK.
-        </p>
-        <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
-          <a href="#quote" data-track-cta="quote" data-track-location="hero_primary" class="btn">Get a Free Mock-up</a>
-          <a href="/#designer" class="btn btn--line">Try the Designer</a>
+      <div class="wrap photo-top__inner">
+        <div class="photo-top__copy">
+          <h1>Custom ID Card &amp; Badge Holders for UK Teams and Events</h1>
+          <p>ID card holders made around your logo, colours, names, and event details. Useful for staff badges, conferences, onboarding, visitor passes, and team days across the UK.</p>
+          <div class="actions">
+            <a href="#quote" data-track-cta="quote" data-track-location="hero_primary" class="btn btn--light">Get a Free Mock-up</a>
+            <a href="/#designer" class="text-link text-link--tall">Try the Designer</a>
+          </div>
+          <p>Send a logo, rough quantity, and deadline. I will reply with pricing and a simple design mock-up before anything is made.</p>
+          <p>Recent event order: <a href="/blog/clearscore-820-custom-badge-holders" class="text-link">820 personalised holders for ClearScore</a>.</p>
+          <p>Want to check the finish first? <a href="#quote" data-track-cta="quote" data-track-location="hero_sample" class="text-link">Ask about a paid sample holder</a>. It's &pound;5 plus postage, and the &pound;5 comes off your full order.</p>
         </div>
-        <p class="mt-5 text-sm sm:text-base text-text-muted max-w-2xl mx-auto md:mx-0">
-          Send a logo, rough quantity, and deadline. I will reply with pricing and a simple design mock-up before anything is made.
-        </p>
-        <p class="mt-6 text-sm sm:text-base text-text-subtle">
-          Recent event order: <a href="/blog/clearscore-820-custom-badge-holders" class="text-link">820 personalised holders for ClearScore</a>.
-        </p>
-        <p class="mt-3 text-sm sm:text-base text-text-subtle">
-          Want to check the finish first? <a href="#quote" data-track-cta="quote" data-track-location="hero_sample" class="text-link">Ask about a paid sample holder</a>. It's &pound;5 plus postage, and the &pound;5 comes off your full order.
-        </p>
       </div>
     </section>
 
     <section class="bg-page border-y border-border py-8">
       <div class="wrap grid md:grid-cols-[1.2fr_0.8fr] gap-6 items-center">
         <div>
-          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-3">820 personalised holders delivered for a ClearScore event</h2>
+          <h2 class="text-2xl sm:text-3xl font-bold mb-3">820 personalised holders delivered for a ClearScore event</h2>
           <p class="text-text-muted leading-relaxed">Each holder included individual names, partner details, team colours, and ClearScore branding for a large event handout.</p>
         </div>
         <div class="grid grid-cols-2 gap-4 text-left">
           <div class="border-t border-border pt-4">
             <p class="text-2xl font-bold text-text-primary">820</p>
-            <p class="text-text-subtle text-sm">unique holders</p>
+            <p class="text-text-muted">unique holders</p>
           </div>
           <div class="border-t border-border pt-4">
             <p class="text-2xl font-bold text-text-primary">6 weeks</p>
-            <p class="text-text-subtle text-sm">event deadline</p>
+            <p class="text-text-muted">event deadline</p>
           </div>
           <a href="/blog/clearscore-820-custom-badge-holders" class="text-link">
             Read the case study
@@ -312,7 +299,7 @@
       <div class="wrap">
         <div class="grid lg:grid-cols-[1fr_1.15fr] gap-12 items-center">
           <div>
-            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mb-6">Branded holders for the people wearing them</h2>
+            <h2 class="text-3xl sm:text-4xl font-bold mb-6">Branded holders for the people wearing them</h2>
             <p class="text-text-muted text-lg leading-relaxed mb-6">
               Generic plastic sleeves do the job, but they rarely feel like part of a team day, office rollout, or event. Fusion Creations makes custom ID card holders with your company colours, logo, text, and individual names built into the design.
             </p>
@@ -320,9 +307,9 @@
               They are 3D printed in batches, which means each holder can be different without needing expensive mould tooling or a one-size-fits-all design.
             </p>
           </div>
-          <div class="grid sm:grid-cols-2 gap-4">
-            <img src="../img/holder-rotation-cs/frame_072.webp" alt="ClearScore turquoise custom ID card holder" class="bg-card border border-border rounded-lg p-4 w-full object-contain aspect-square" width="800" height="800" loading="lazy" decoding="async">
-            <img src="../img/holder-rotation-amex/frame_072.webp" alt="American Express navy custom ID card holder" class="bg-card border border-border rounded-lg p-4 w-full object-contain aspect-square" width="800" height="800" loading="lazy" decoding="async">
+          <div class="grid grid-cols-2">
+            <img src="../img/close-clearscore.webp" alt="Close-up of raised orange ridges around a white printed logo" class="w-full" width="900" height="900" loading="lazy" decoding="async">
+            <img src="../img/close-drivescore.webp" alt="Close-up of faceted purple plastic around a white logo" class="w-full" width="900" height="900" loading="lazy" decoding="async">
           </div>
         </div>
       </div>
@@ -330,12 +317,12 @@
 
     <section class="bg-page py-20 sm:py-28">
       <div class="wrap">
-        <div class="text-center max-w-3xl mx-auto mb-14">
-          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mb-4">What can be customised?</h2>
+        <div class="max-w-3xl mb-12">
+          <h2 class="text-3xl sm:text-4xl font-bold mb-4">What can be customised?</h2>
           <p class="text-text-muted text-lg leading-relaxed">The holder can be built around the details your team needs on the day.</p>
         </div>
 
-        <div class="grid md:grid-cols-3 gap-6">
+        <div class="grid md:grid-cols-3 gap-x-10 gap-y-8">
           <div class="panel">
             <h3 class="font-bold text-xl mb-3">Colours &amp; finish</h3>
             <p class="text-text-muted leading-relaxed">Choose holder colours, logo colours, text colours, and finish options that fit your brand palette.</p>
@@ -356,14 +343,14 @@
       <div class="wrap">
         <div class="grid lg:grid-cols-2 gap-12 items-start">
           <div>
-            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mb-6">Custom holders for events, offices, onboarding, and visitor passes</h2>
+            <h2 class="text-3xl sm:text-4xl font-bold mb-6">Custom holders for events, offices, onboarding, and visitor passes</h2>
             <p class="text-text-muted text-lg leading-relaxed mb-8">
               These holders work best when the badge needs to feel part of the day: a launch event, conference, team day, office rollout, onboarding pack, or branded visitor system.
             </p>
             <a href="#quote" data-track-cta="quote" data-track-location="use_cases" class="btn">Get a Free Mock-up</a>
           </div>
 
-          <div class="grid sm:grid-cols-2 gap-4">
+          <div class="grid sm:grid-cols-2 gap-x-10 gap-y-8">
             <a href="/event-badge-holders/" class="block panel">
               <h3 class="font-semibold text-lg mb-2">Corporate events</h3>
               <p class="text-text-muted">Make attendee badges feel like part of the event design.</p>
@@ -385,24 +372,24 @@
       </div>
     </section>
 
-    <section id="pricing" class="bg-surface py-20 sm:py-28" data-track-view="pricing">
+    <section id="pricing" class="bg-page py-20 sm:py-28" data-track-view="pricing">
       <div class="wrap">
         <div class="grid lg:grid-cols-[0.85fr_1.15fr] gap-12 items-start">
           <div>
-            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mb-6">Pricing, samples, and what changes the quote</h2>
+            <h2 class="text-3xl sm:text-4xl font-bold mb-6">Pricing, samples, and what changes the quote</h2>
             <p class="text-text-muted text-lg leading-relaxed mb-6">
               The starting prices are simple, but the final quote depends on quantity, colours, logo detail, individual names, and deadline. A rough brief is enough to get a sensible first price.
             </p>
-            <div class="flex flex-col sm:flex-row gap-4">
+            <div class="actions">
               <a href="/downloads/custom-badge-holder-spec-sheet.pdf" class="btn btn--line">
                 Download spec sheet
               </a>
-              <a href="/blog/event-badge-holder-checklist" class="text-link">
+              <a href="/blog/event-badge-holder-checklist" class="text-link text-link--tall">
                 Read the event checklist
               </a>
             </div>
           </div>
-          <div class="grid md:grid-cols-3 gap-5">
+          <div class="grid md:grid-cols-3 gap-x-10 gap-y-8">
             <div class="panel">
               <p class="font-semibold mb-3">Logo-only holders</p>
               <p class="text-4xl font-bold mb-4">from &pound;5.50</p>
@@ -423,38 +410,38 @@
       </div>
     </section>
 
-    <section id="proof" class="bg-page py-20 sm:py-28" data-track-view="proof">
+    <section id="proof" class="bg-surface py-20 sm:py-28" data-track-view="proof">
       <div class="wrap">
-        <div class="text-center max-w-3xl mx-auto mb-14">
-          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mb-4">Used by teams at ClearScore and American Express</h2>
+        <div class="max-w-3xl mb-12">
+          <h2 class="text-3xl sm:text-4xl font-bold mb-4">Used by teams at ClearScore and American Express</h2>
           <p class="text-text-muted text-lg leading-relaxed">Recent projects cover smaller repeat orders as well as hundreds of personalised badge holders for a single event.</p>
         </div>
 
         <div class="grid md:grid-cols-2 gap-6">
-          <a href="/blog/clearscore-820-custom-badge-holders" class="block bg-card border border-border rounded-lg overflow-hidden hover:border-accent/50 transition-colors">
-            <img src="../img/clearscore-proof.jpg" alt="ClearScore team custom ID card holders" class="w-full h-64 object-cover" width="800" height="825" loading="lazy" decoding="async">
-            <div class="p-6">
+          <a href="/blog/clearscore-820-custom-badge-holders" class="block">
+            <img src="../img/order-820.webp" alt="A long office desk lined with boxes of orange ClearScore holders on lanyards" class="w-full h-80 object-cover" width="770" height="950" loading="lazy" decoding="async">
+            <div class="pt-5">
               <p class="font-semibold mb-2">Case Study</p>
               <h3 class="font-bold text-xl mb-3">820 personalised badge holders for ClearScore</h3>
               <p class="text-text-muted leading-relaxed">A large event order with individual names, partner details, and team colours delivered in a 6-week window.</p>
             </div>
           </a>
-          <a href="/blog/amex-custom-badge-holders" class="block bg-card border border-border rounded-lg overflow-hidden hover:border-accent/50 transition-colors">
-            <img src="../img/amex-proof.jpg" alt="American Express custom ID card holders" class="w-full h-64 object-cover" width="720" height="862" loading="lazy" decoding="async">
-            <div class="p-6">
+          <a href="/blog/amex-custom-badge-holders" class="block">
+            <img src="../img/amex-proof.jpg" alt="American Express custom ID card holders" class="w-full h-80 object-cover" width="720" height="862" loading="lazy" decoding="async">
+            <div class="pt-5">
               <p class="font-semibold mb-2">Case Study</p>
               <h3 class="font-bold text-xl mb-3">150+ holders and repeat orders for American Express</h3>
               <p class="text-text-muted leading-relaxed">A referral-led project that led to further orders for personalised holders and related branded products.</p>
             </div>
           </a>
         </div>
-        <div class="max-w-2xl mx-auto mt-10">
-          <blockquote class="panel">
-            <p class="text-text-muted text-lg leading-relaxed mb-6">"Rhys created some bespoke ID holders for our team and we worked on the design ideas, what colour shades and materials could be possible to work within our budget and timeframe. Rhys even kindly shared videos and mock ups plus some sample ones, to help us decide on final designs and the team loved them! They have lasted well and other colleagues often ask where we got them from, a great service."</p>
+        <div class="mt-16 max-w-4xl">
+          <blockquote>
+            <p class="text-xl sm:text-2xl leading-relaxed mb-6">"Rhys created some bespoke ID holders for our team and we worked on the design ideas, what colour shades and materials could be possible to work within our budget and timeframe. Rhys even kindly shared videos and mock ups plus some sample ones, to help us decide on final designs and the team loved them! They have lasted well and other colleagues often ask where we got them from, a great service."</p>
             <footer class="flex items-center gap-3">
               <div>
                 <p class="text-text-primary font-semibold">American Express</p>
-                <p class="text-text-subtle text-sm">Internal Events Team</p>
+                <p class="text-text-muted">Internal Events Team</p>
               </div>
             </footer>
           </blockquote>
@@ -462,11 +449,11 @@
       </div>
     </section>
 
-    <section class="bg-surface py-20 sm:py-28">
+    <section class="bg-page py-20 sm:py-28">
       <div class="wrap">
         <div class="grid lg:grid-cols-[0.85fr_1.15fr] gap-12">
           <div>
-            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mb-6">A simple route from idea to finished holders</h2>
+            <h2 class="text-3xl sm:text-4xl font-bold mb-6">A simple route from idea to finished holders</h2>
             <p class="text-text-muted text-lg leading-relaxed">Send the rough details first. I will use them to price the job and put together a simple mock-up before you decide.</p>
           </div>
           <div class="space-y-5">
@@ -503,13 +490,10 @@
       </div>
     </section>
 
-    <section id="faq" class="bg-page py-20 sm:py-28">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6">
-        <div class="text-center mb-12">
-          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">Custom ID card holder questions</h2>
-        </div>
-
-        <div class="space-y-4">
+    <section id="faq" class="bg-surface py-20 sm:py-28">
+      <div class="wrap grid lg:grid-cols-[1fr_2fr] gap-10 lg:gap-20">
+        <h2 class="text-3xl sm:text-4xl font-bold">Custom ID card holder questions</h2>
+        <div>
           <details class="faq">
             <summary>How much do custom ID card holders cost?</summary>
             <p>Logo-only holders start from &pound;5.50 per unit. Holders with individual names or other personalisation start from &pound;6 per unit. Final pricing depends on quantity, colours, logo detail, and deadline.</p>
@@ -562,14 +546,14 @@
       </div>
     </section>
 
-    <section id="quote" class="bg-surface py-20 sm:py-28" data-track-view="quote_form">
+    <section id="quote" class="bg-page py-20 sm:py-28" data-track-view="quote_form">
       <div class="wrap">
-        <div class="text-center max-w-3xl mx-auto mb-14">
-          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mb-6">Get a free badge holder mock-up</h2>
+        <div class="max-w-3xl mb-12">
+          <h2 class="text-3xl sm:text-4xl font-bold mb-6">Get a free badge holder mock-up</h2>
           <p class="text-text-muted text-lg leading-relaxed">Tell me the rough quantity, deadline, brand colours, and whether each holder needs individual names. I will come back with pricing and a simple design direction before anything is made.</p>
         </div>
 
-        <div class="grid md:grid-cols-3 gap-6 mb-14" aria-label="Order examples">
+        <div class="grid md:grid-cols-3 gap-x-10 gap-y-8 mb-14" aria-label="Order examples">
           <a href="/blog/clearscore-820-custom-badge-holders" class="block panel">
             <p class="font-semibold mb-2">ClearScore</p>
             <h3 class="font-bold text-xl mb-3">820 personalised holders</h3>
@@ -604,15 +588,15 @@
               <p class="font-semibold mb-4">What happens after you enquire</p>
               <ol class="space-y-3 text-text-muted">
                 <li class="flex gap-3">
-                  <span class="text-accent font-bold">1</span>
+                  <span class="w-4 shrink-0 font-bold">1</span>
                   <span>I check the logo, rough quantity, deadline, and whether the design is practical to print.</span>
                 </li>
                 <li class="flex gap-3">
-                  <span class="text-accent font-bold">2</span>
+                  <span class="w-4 shrink-0 font-bold">2</span>
                   <span>I reply with pricing and a simple mock-up so you can see if it is worth taking further.</span>
                 </li>
                 <li class="flex gap-3">
-                  <span class="text-accent font-bold">3</span>
+                  <span class="w-4 shrink-0 font-bold">3</span>
                   <span>If you like it, you can order a sample for &pound;5 plus postage, or go straight to the full order.</span>
                 </li>
               </ol>
@@ -623,38 +607,38 @@
                 <div class="flex items-start justify-between gap-4">
                   <div>
                     <p class="font-semibold text-text-primary">Logo-only holders</p>
-                    <p class="text-text-muted text-sm">Best when every holder uses the same logo design.</p>
+                    <p class="text-text-muted">Best when every holder uses the same logo design.</p>
                   </div>
                   <p class="text-lg font-bold text-text-primary shrink-0">from £5.50</p>
                 </div>
                 <div class="flex items-start justify-between gap-4">
                   <div>
                     <p class="font-semibold text-text-primary">Personalised holders</p>
-                    <p class="text-text-muted text-sm">For individual names, roles, teams, or departments.</p>
+                    <p class="text-text-muted">For individual names, roles, teams, or departments.</p>
                   </div>
                   <p class="text-lg font-bold text-text-primary shrink-0">from £6</p>
                 </div>
                 <div class="flex items-start justify-between gap-4">
                   <div>
                     <p class="font-semibold text-text-primary">Sample holder</p>
-                    <p class="text-text-muted text-sm">Plus postage. The £5 comes off your full order.</p>
+                    <p class="text-text-muted">Plus postage. The £5 comes off your full order.</p>
                   </div>
                   <p class="text-lg font-bold text-text-primary shrink-0">£5</p>
                 </div>
               </div>
-              <p class="text-text-subtle text-sm mt-4">Final pricing depends on quantity, colours, logo detail, and deadline.</p>
+              <p class="text-text-muted mt-4">Final pricing depends on quantity, colours, logo detail, and deadline.</p>
               <a href="/downloads/custom-badge-holder-spec-sheet.pdf" class="text-link">
                 Download the one-page spec sheet
               </a>
             </div>
-            <div class="grid sm:grid-cols-2 gap-4">
+            <div class="grid sm:grid-cols-2 gap-x-10 gap-y-8">
               <div class="panel">
                 <p class="text-2xl font-bold text-text-primary mb-1">24h</p>
-                <p class="text-text-muted text-sm">Typical first reply</p>
+                <p class="text-text-muted">Typical first reply</p>
               </div>
               <div class="panel">
                 <p class="text-2xl font-bold text-text-primary mb-1">20</p>
-                <p class="text-text-muted text-sm">Minimum order</p>
+                <p class="text-text-muted">Minimum order</p>
               </div>
             </div>
           </div>
@@ -728,7 +712,7 @@
               <label for="logo-file" class="field-label">Logo file <span>(optional)</span></label>
               <input type="file" id="logo-file" name="logo_file" accept=".svg,.ai,.eps,.pdf,.png,.jpg,.jpeg" aria-describedby="logo-file-help"
                 class="field">
-              <p id="logo-file-help" class="text-text-subtle text-sm mt-2">SVG, AI, EPS or PDF is best. PNG and JPG are fine for a mock-up. Up to 7 MB.</p>
+              <p id="logo-file-help" class="text-text-muted mt-2">SVG, AI, EPS or PDF is best. PNG and JPG are fine for a mock-up. Up to 7 MB.</p>
             </div>
             <div>
               <label for="heard-about" class="field-label">How did you hear about me? <span>(optional)</span></label>

@@ -422,9 +422,9 @@ function testCriticalContentAndCtas() {
 function testPerformanceImageVariants() {
   const displayHtml = htmlFiles.map((file) => read(file)).join('\n');
   const imageChecks = [
-    ['public/img/hero-image-fallback.jpg', 250_000],
-    ['public/img/clearscore-proof.jpg', 180_000],
-    ['public/img/amex-proof.jpg', 120_000],
+    ['public/img/desk-clearscore-1700.webp', 420_000],
+    ['public/img/desk-amex-1700.webp', 600_000],
+    ['public/img/order-820.webp', 260_000],
   ];
 
   for (const [relPath, maxBytes] of imageChecks) {
@@ -438,7 +438,7 @@ function testPerformanceImageVariants() {
     if (size > maxBytes) fail(`${relPath}: expected under ${maxBytes} bytes, got ${size}`);
   }
 
-  for (const expected of ['hero-image-fallback.jpg', 'clearscore-proof.jpg', 'amex-proof.jpg']) {
+  for (const expected of ['desk-clearscore-1700.webp', 'desk-amex-1700.webp', 'order-820.webp']) {
     if (!displayHtml.includes(expected)) fail(`HTML should use ${expected} for display images`);
   }
 

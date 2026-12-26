@@ -93,23 +93,17 @@
     </div>
   </header>
 
-  <main id="main" class="pt-24">
+  <main id="main">
     <section class="py-12 sm:py-16">
       <div class="wrap">
-        <div class="grid lg:grid-cols-[1.1fr_0.9fr] gap-10 items-center">
+        <div>
           <div>
-            <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight mb-6">
+            <h1 class="text-4xl sm:text-5xl font-bold leading-tight mb-6">
               Production details for your ID card holders
             </h1>
             <p class="text-text-muted text-lg leading-relaxed max-w-2xl">
               Use this page after we have spoken. It gives me the practical details I need to prepare your design proof and production files.
             </p>
-          </div>
-          <div class="relative min-h-[280px] rounded-lg overflow-hidden border border-border bg-card">
-            <picture>
-              <source srcset="../img/hero-image.webp" type="image/webp">
-              <img src="../img/hero-image-fallback.jpg" alt="Custom 3D printed ID card holders" class="absolute inset-0 w-full h-full object-cover" width="1600" height="744" decoding="async">
-            </picture>
           </div>
         </div>
       </div>
@@ -120,27 +114,27 @@
         <div class="grid md:grid-cols-4 gap-5">
           <div>
             <p class="font-semibold mb-2">Logo file</p>
-            <p class="text-text-muted text-sm leading-relaxed">SVG, PDF, PNG, or JPG is fine.</p>
+            <p class="text-text-muted leading-relaxed">SVG, PDF, PNG, or JPG is fine.</p>
           </div>
           <div>
             <p class="font-semibold mb-2">Name list</p>
-            <p class="text-text-muted text-sm leading-relaxed">CSV or spreadsheet if each holder needs a name.</p>
+            <p class="text-text-muted leading-relaxed">CSV or spreadsheet if each holder needs a name.</p>
           </div>
           <div>
             <p class="font-semibold mb-2">Colours</p>
-            <p class="text-text-muted text-sm leading-relaxed">Holder body colour, plus logo and name colour.</p>
+            <p class="text-text-muted leading-relaxed">Holder body colour, plus logo and name colour.</p>
           </div>
           <div>
             <p class="font-semibold mb-2">Deadline</p>
-            <p class="text-text-muted text-sm leading-relaxed">Event date or the latest date you need delivery.</p>
+            <p class="text-text-muted leading-relaxed">Event date or the latest date you need delivery.</p>
           </div>
         </div>
       </div>
     </section>
 
     <section class="py-12 sm:py-16">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6">
-        <form name="production-details" method="POST" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" action="/production-details/received/" class="space-y-6">
+      <div class="wrap max-w-4xl">
+        <form name="production-details" method="POST" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" action="/production-details/received/" class="space-y-10">
           <input type="hidden" name="form-name" value="production-details">
           <input type="hidden" name="page_url">
           <input type="hidden" name="referrer">
@@ -160,7 +154,7 @@
             <div class="flex items-start gap-4 mb-6">
               <div>
                 <h2 class="text-xl font-bold">Your details</h2>
-                <p class="text-text-muted text-sm mt-1">So I can match this to the quote or email thread.</p>
+                <p class="text-text-muted mt-1">So I can match this to the quote or email thread.</p>
               </div>
             </div>
             <div class="grid sm:grid-cols-2 gap-5">
@@ -191,7 +185,7 @@
             <div class="flex items-start gap-4 mb-6">
               <div>
                 <h2 class="text-xl font-bold">Order details</h2>
-                <p class="text-text-muted text-sm mt-1">A rough answer is fine if the final details are still moving.</p>
+                <p class="text-text-muted mt-1">A rough answer is fine if the final details are still moving.</p>
               </div>
             </div>
             <div class="grid sm:grid-cols-2 gap-5">
@@ -227,7 +221,7 @@
             <div class="flex items-start gap-4 mb-6">
               <div>
                 <h2 class="text-xl font-bold">Files</h2>
-                <p class="text-text-muted text-sm mt-1">If a file is too large for this form, email it to me instead.</p>
+                <p class="text-text-muted mt-1">If a file is too large for this form, email it to me instead.</p>
               </div>
             </div>
             <div class="grid sm:grid-cols-2 gap-5">
@@ -265,7 +259,7 @@
             <div class="flex items-start gap-4 mb-6">
               <div>
                 <h2 class="text-xl font-bold">Delivery and approval</h2>
-                <p class="text-text-muted text-sm mt-1">This helps avoid back-and-forth once you approve the design.</p>
+                <p class="text-text-muted mt-1">This helps avoid back-and-forth once you approve the design.</p>
               </div>
             </div>
             <div>
@@ -278,14 +272,14 @@
               <textarea id="production-notes" name="production_notes" rows="4" placeholder="Leave anything uncertain here and I will pick it up with you."
                 class="field"></textarea>
             </div>
-            <label class="mt-5 flex items-start gap-3 text-sm text-text-muted leading-relaxed">
-              <input type="checkbox" name="proof_confirmation" value="confirmed" required class="mt-1 h-4 w-4 rounded border-border bg-card text-accent focus:ring-accent">
+            <label class="mt-5 flex items-start gap-3 text-text-muted leading-relaxed">
+              <input type="checkbox" name="proof_confirmation" value="confirmed" required class="mt-0.5 h-5 w-5 shrink-0">
               <span>I understand Fusion Creations will produce the order using the approved design proof and the spelling supplied in the final name file.</span>
             </label>
           </section>
 
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
-            <p class="text-text-muted text-sm leading-relaxed">
+            <p class="text-text-muted leading-relaxed">
               Not ready yet? Send what you have and leave anything uncertain in the notes.
             </p>
             <button type="submit" class="btn">

@@ -48,8 +48,9 @@ h1, h2 { letter-spacing: -0.03em; }
   outline-offset: 3px;
 }
 
-.wrap {
-  width: min(100% - 2 * var(--pad), 1320px);
+:where(.wrap) {
+  width: calc(100% - 2 * var(--pad));
+  max-width: 1320px;
   margin-inline: auto;
 }
 
@@ -201,6 +202,13 @@ h1, h2 { letter-spacing: -0.03em; }
 /* Lists of facts, instead of boxes */
 .panel { padding-top: 20px; border-top: 1px solid var(--field-line); }
 
+
+/* A whole row that links somewhere */
+a.block :is(h2, h3) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+@media (hover: hover) and (pointer: fine) {
+  a.block:hover :is(h2, h3) { text-decoration-thickness: 2px; }
+}
+
 .step { display: grid; grid-template-columns: 2.4rem 1fr; padding-block: 20px; border-top: 1px solid var(--line); }
 .step__number { font-size: 1.5rem; font-weight: 700; line-height: 1.75rem; }
 
@@ -254,9 +262,12 @@ h1, h2 { letter-spacing: -0.03em; }
 .field-label span { color: var(--muted); font-weight: 400; }
 
 /* Reading pages */
-.prose { max-width: 66ch; font-size: 1.125rem; line-height: 1.65; }
+.prose { max-width: 57ch; font-size: 1.125rem; line-height: 1.65; }
 .prose p, .prose ul, .prose ol { margin-block: 1.1em; }
 .prose h2 { margin: 2.2em 0 0.6em; font-size: 1.65rem; font-weight: 700; line-height: 1.15; }
+
+.prose .panel p { margin-block: 0; }
+.prose .stat { font-size: 2rem; font-weight: 700; line-height: 1.2; }
 
 /* Footer */
 .site-footer { padding-block: 40px; border-top: 1px solid var(--line); background: #f0eeea; }
@@ -369,6 +380,9 @@ h1, h2 { letter-spacing: -0.03em; }
   .photo-top__copy { width: auto; margin: 0; }
   .photo-top__copy > p { margin-top: 16px; font-size: 1.0625rem; }
   .photo-top__copy .actions { margin-top: 22px; }
+  .photo-top--long .photo-top__photo { --w: 100vw; margin-top: -26vw; }
+  .photo-top--long .photo-top__inner { padding-top: 78vw; }
+  .photo-top--long .photo-top__copy > p { font-size: 1rem; }
   .client-picker { flex-direction: column; gap: 0; margin-top: 36px; }
   .client-picker button { min-height: 44px; }
 }
