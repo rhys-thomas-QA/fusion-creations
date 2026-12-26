@@ -47,8 +47,8 @@ def desk(item):
     box = [value * scale for value in box]
     box[2], box[3] = min(box[2], photo.width), min(box[3], photo.height)
     large = photo.resize((1700, 2550), Image.LANCZOS, box=box)
-    save(large, f"desk-{name}-1700.webp", 590_000 if name == "amex" else 415_000, 68)
-    save(fit(large, 1000), f"desk-{name}-1000.webp", 168_000 if name == "clearscore" else 208_000, 78)
+    save(large, f"desk-{name}-1700.webp", 415_000, 68)
+    save(fit(large, 1000), f"desk-{name}-1000.webp", 168_000, 78)
     close = [(x - half) * scale, (y - half) * scale, (x + half) * scale, (y + half) * scale]
     save(photo.resize((900, 900), Image.LANCZOS, box=close), f"close-{name}.webp", 198_000, 78)
 

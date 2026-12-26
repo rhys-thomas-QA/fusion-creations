@@ -6,9 +6,9 @@
   let latest = 'clearscore';
 
   function load(photo) {
-    if (!photo.dataset.srcset) return;
-    photo.srcset = photo.dataset.srcset;
-    delete photo.dataset.srcset;
+    if (!photo.dataset.srcset || photo.naturalWidth) return;
+    if (photo.srcset && !photo.complete) return; // Still downloading.
+    photo.srcset = photo.dataset.srcset; // Also retries a download that failed.
   }
 
   async function choose(client) {
@@ -53,6 +53,7 @@
     script.src = src;
     script.onload = resolve;
     script.onerror = reject;
+    setTimeout(reject, 8000); // Stops a stuck download leaving an empty space.
     document.body.appendChild(script);
   });
 

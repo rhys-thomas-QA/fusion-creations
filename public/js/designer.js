@@ -317,7 +317,7 @@
 
       // Initial draw
       update();
-    });
+    }, undefined, () => window.fcShowDesignerFallback());
 
     // --- Render loop ---
     function animate() {

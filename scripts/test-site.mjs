@@ -423,7 +423,7 @@ function testPerformanceImageVariants() {
   const displayHtml = htmlFiles.map((file) => read(file)).join('\n');
   const imageChecks = [
     ['public/img/desk-clearscore-1700.webp', 420_000],
-    ['public/img/desk-amex-1700.webp', 600_000],
+    ['public/img/desk-amex-1700.webp', 420_000],
     ['public/img/order-820.webp', 260_000],
   ];
 
@@ -449,8 +449,8 @@ function testPerformanceImageVariants() {
 
 function testPhotos() {
   const limits = {
-    'desk-clearscore-1000.webp': 170_000, 'desk-amex-1000.webp': 210_000, 'desk-drivescore-1000.webp': 210_000,
-    'desk-clearscore-1700.webp': 420_000, 'desk-amex-1700.webp': 600_000, 'desk-drivescore-1700.webp': 420_000,
+    'desk-clearscore-1000.webp': 170_000, 'desk-amex-1000.webp': 170_000, 'desk-drivescore-1000.webp': 210_000,
+    'desk-clearscore-1700.webp': 420_000, 'desk-amex-1700.webp': 420_000, 'desk-drivescore-1700.webp': 420_000,
     'close-clearscore.webp': 200_000, 'close-amex.webp': 200_000, 'close-drivescore.webp': 200_000,
     'lineup-2200.webp': 420_000, 'lineup-1100.webp': 150_000, 'order-820.webp': 260_000, 'rhys.webp': 60_000,
   };

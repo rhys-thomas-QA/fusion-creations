@@ -80,7 +80,8 @@ const readText = (doc) => {
   const main = (doc || document).querySelector('main').cloneNode(true);
   main.querySelectorAll('script, style').forEach((el) => el.remove());
   [...main.querySelectorAll('p')].filter((el) => el.className.includes('tracking-[0.2em]')).forEach((el) => el.remove());
-  return main.textContent.replace(/\s+/g, '');
+  // Paragraph by paragraph, so a missing space between words is noticed.
+  return [...main.querySelectorAll('h1, h2, h3, p, li, label, summary, a, button')].map((el) => el.textContent.replace(/\s+/g, ' ').trim());
 };
 
 for (const [label, route] of Object.entries(PAGES)) {
@@ -95,13 +96,26 @@ for (const [label, route] of Object.entries(PAGES)) {
     check(await page.evaluate(() => [...document.fonts].some((font) => /Schibsted/.test(font.family) && font.status === 'loaded')), 'Schibsted Grotesk is not loaded');
     check(!seen.urls.some((url) => /fonts\.googleapis|fonts\.gstatic|font-awesome/.test(url)), 'still loads an outside font');
   });
-  test(`${label}: cookie banner clear of heading`, { path: route, width: 390, height: 844, cookies: 'ask' }, async (page) => {
-    await page.waitForSelector('#cookie-consent:not([hidden])');
-    const [banner, heading] = await page.evaluate(() => ['#cookie-consent', 'h1'].map((s) => document.querySelector(s).getBoundingClientRect().toJSON()));
-    check(heading.bottom <= banner.top || heading.top >= banner.bottom, `banner (${banner.top}) covers heading (${heading.bottom})`);
-    await page.click('[data-cookie-choice="rejected"]');
-    check(await page.locator('#cookie-consent').isHidden(), 'banner stays after choosing');
-  });
+  // Heights are what is left once the phone browser's own bars are showing.
+  for (const [width, height] of [[390, 844], [390, 664], [375, 667], [360, 640], [412, 732]]) {
+    test(`${label}: cookie banner clear of heading at ${width}x${height}`, { path: route, width, height, cookies: 'ask' }, async (page) => {
+      await page.waitForSelector('#cookie-consent:not([hidden])');
+      await page.evaluate(() => document.fonts.ready);
+      const [banner, heading] = await page.evaluate(() => ['#cookie-consent', 'h1'].map((s) => document.querySelector(s).getBoundingClientRect().toJSON()));
+      check(heading.bottom <= banner.top, `banner starts at ${Math.round(banner.top)}, heading ends at ${Math.round(heading.bottom)}`);
+      await page.click('[data-cookie-choice="rejected"]');
+      check(await page.locator('#cookie-consent').isHidden(), 'banner stays after choosing');
+    });
+  }
+  for (const [width, height] of [[320, 568], [844, 390]]) {
+    test(`${label}: menu usable with cookie banner at ${width}x${height}`, { path: route, width, height, cookies: 'ask' }, async (page) => {
+      await page.waitForSelector('#cookie-consent:not([hidden])');
+      await page.click('#menu-toggle');
+      const last = page.locator('#mobile-menu a').last();
+      await last.scrollIntoViewIfNeeded();
+      check(await last.evaluate((el) => { const box = el.getBoundingClientRect(); return el.contains(document.elementFromPoint(box.x + 20, box.y + box.height / 2)); }), 'the last menu link is covered');
+    });
+  }
   test(`${label}: menu opens and closes`, { path: route, width: 390, height: 844 }, async (page) => {
     const button = page.locator('#menu-toggle');
     const menu = page.locator('#mobile-menu');
@@ -255,6 +269,22 @@ test('home designer lets phones scroll', { path: HOME, width: 390, height: 844, 
   const first = await look();
   await page.waitForTimeout(300);
   check(first.equals(await look()), 'the holder kept spinning after it was touched');
+});
+test('home designer fallback when the model is missing', { path: HOME, allowProblems: true, before: (context) => context.route(/blank\.glb/, (route) => route.abort()) }, fallbackWorks);
+test('home designer fallback when 3D files hang', { path: HOME, before: (context) => context.route(/three/, () => {}) }, fallbackWorks);
+test('home review matches search data', { path: HOME }, async (page) => {
+  const review = await page.$$eval('script[type="application/ld+json"]', (all) => all.map((el) => JSON.parse(el.textContent)).find((item) => item.reviewBody).reviewBody);
+  check((await page.innerText('#testimonials')).replace(/\s+/g, ' ').includes(review), 'the marked-up review is not on the page');
+});
+test('home client photo retries', { path: HOME, allowProblems: true, before: async (context) => {
+  let failed = false;
+  await context.route(/desk-amex/, (route) => { if (failed) return route.continue(); failed = true; return route.abort(); });
+} }, async (page) => {
+  await page.waitForTimeout(300);
+  await pick(page, 'amex');
+  await page.waitForTimeout(300);
+  await pick(page, 'amex');
+  await photoShows(page, 'amex');
 });
 test('home designer large logo', { path: HOME }, async (page) => {
   await openDesigner(page);
