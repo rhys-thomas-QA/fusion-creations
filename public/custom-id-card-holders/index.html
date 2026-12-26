@@ -225,35 +225,35 @@
   }
   </script>
 
+  <link rel="preload" as="font" href="../fonts/schibsted-grotesk.woff2" type="font/woff2" crossorigin>
   <link rel="icon" href="../img/favicon.png" type="image/png">
   <link rel="preload" as="image" href="../img/hero-image.webp" type="image/webp">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"></noscript>
-  <link rel="stylesheet" href="../css/tailwind.css?v=20260529-3">
-  <link rel="stylesheet" href="../css/styles.css?v=20260529-3">
+  <link rel="stylesheet" href="../css/tailwind.css?v=20261226-1">
+  <link rel="stylesheet" href="../css/styles.css?v=20261226-1">
 </head>
 <body class="bg-page text-text-primary font-sans">
-  <header class="fixed top-0 left-0 w-full z-50 bg-surface/80 backdrop-blur-lg nav-scrolled">
-    <nav class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
-      <a href="/" class="text-xl font-bold tracking-tight">
-        <span class="text-accent">Fusion</span> Creations
-      </a>
-      <ul class="hidden md:flex items-center gap-6 text-sm font-semibold">
-        <li><a href="/" class="text-text-muted hover:text-accent transition-colors">Home</a></li>
-        <li><a href="/custom-id-card-holders/" class="text-accent font-semibold">ID Card Holders</a></li>
-        <li><a href="/#portfolio" class="text-text-muted hover:text-accent transition-colors">Portfolio</a></li>
-        <li><a href="/#designer" class="text-text-muted hover:text-accent transition-colors">Design Yours</a></li>
-        <li><a href="/blog/" class="text-text-muted hover:text-accent transition-colors">Blog</a></li>
-        <li><a href="#quote" class="text-text-muted hover:text-accent transition-colors">Quote</a></li>
-      </ul>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header site-header--photo">
+    <nav class="wrap site-header__row" aria-label="Main">
+      <a class="site-header__name" href="/">Fusion Creations</a>
+      <div class="site-header__links">
+        <a href="/custom-id-card-holders/" aria-current="page">ID card holders</a>
+        <a href="/event-badge-holders/">Event badges</a>
+        <a href="/#designer">Design yours</a>
+        <a href="/blog/">Blog</a>
+      </div>
+      <a class="btn btn--small" href="#quote" data-track-cta="quote" data-track-location="header">Get a free mock-up</a>
+      <button id="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu"><svg class="menu-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg><svg class="menu-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </nav>
+    <div id="mobile-menu" hidden>
+      <a href="/custom-id-card-holders/" aria-current="page">ID card holders</a>
+      <a href="/event-badge-holders/">Event badges</a>
+      <a href="/#designer">Design yours</a>
+      <a href="/blog/">Blog</a>
+    </div>
   </header>
 
-  <main>
+  <main id="main">
     <section class="relative min-h-[88vh] flex items-center overflow-hidden">
       <div class="absolute inset-0">
         <picture>
@@ -263,8 +263,7 @@
         <div class="absolute inset-0 bg-gradient-to-r from-page via-page/80 to-page/40 md:from-page md:via-page/70 md:to-transparent"></div>
       </div>
 
-      <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-32 text-center md:text-left">
-        <p class="text-accent font-semibold tracking-[0.2em] uppercase text-sm mb-6">Custom 3D Printed</p>
+      <div class="relative z-10 wrap py-32 text-center md:text-left">
         <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.1] tracking-tight mb-8 gradient-heading">
           Custom ID Card &amp; Badge Holders for UK Teams and Events
         </h1>
@@ -272,27 +271,24 @@
           ID card holders made around your logo, colours, names, and event details. Useful for staff badges, conferences, onboarding, visitor passes, and team days across the UK.
         </p>
         <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
-          <a href="#quote" data-track-cta="quote" data-track-location="hero_primary" class="glow-btn inline-block bg-accent hover:bg-accent-hover text-page font-semibold px-8 py-3 rounded-lg text-center">Get a Free Mock-up</a>
-          <a href="/#designer" class="glow-btn-outline inline-block border-2 border-accent text-accent hover:bg-accent hover:text-page font-semibold px-8 py-3 rounded-lg text-center">Try the Designer</a>
+          <a href="#quote" data-track-cta="quote" data-track-location="hero_primary" class="btn">Get a Free Mock-up</a>
+          <a href="/#designer" class="btn btn--line">Try the Designer</a>
         </div>
         <p class="mt-5 text-sm sm:text-base text-text-muted max-w-2xl mx-auto md:mx-0">
           Send a logo, rough quantity, and deadline. I will reply with pricing and a simple design mock-up before anything is made.
         </p>
         <p class="mt-6 text-sm sm:text-base text-text-subtle">
-          Recent event order: <a href="/blog/clearscore-820-custom-badge-holders" class="text-accent hover:text-accent-hover font-semibold">820 personalised holders for ClearScore</a>.
+          Recent event order: <a href="/blog/clearscore-820-custom-badge-holders" class="text-link">820 personalised holders for ClearScore</a>.
         </p>
         <p class="mt-3 text-sm sm:text-base text-text-subtle">
-          Want to check the finish first? <a href="#quote" data-track-cta="quote" data-track-location="hero_sample" class="text-accent hover:text-accent-hover font-semibold">Ask about a paid sample holder</a>. It's &pound;5 plus postage, and the &pound;5 comes off your full order.
+          Want to check the finish first? <a href="#quote" data-track-cta="quote" data-track-location="hero_sample" class="text-link">Ask about a paid sample holder</a>. It's &pound;5 plus postage, and the &pound;5 comes off your full order.
         </p>
       </div>
     </section>
 
-    <div class="section-divider"></div>
-
     <section class="bg-page border-y border-border py-8">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 grid md:grid-cols-[1.2fr_0.8fr] gap-6 items-center">
+      <div class="wrap grid md:grid-cols-[1.2fr_0.8fr] gap-6 items-center">
         <div>
-          <p class="text-accent font-semibold tracking-[0.2em] uppercase text-sm mb-3">Real Order Proof</p>
           <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-3">820 personalised holders delivered for a ClearScore event</h2>
           <p class="text-text-muted leading-relaxed">Each holder included individual names, partner details, team colours, and ClearScore branding for a large event handout.</p>
         </div>
@@ -305,19 +301,17 @@
             <p class="text-2xl font-bold text-text-primary">6 weeks</p>
             <p class="text-text-subtle text-sm">event deadline</p>
           </div>
-          <a href="/blog/clearscore-820-custom-badge-holders" class="col-span-2 inline-flex items-center gap-2 text-accent hover:text-accent-hover font-semibold transition-colors">
+          <a href="/blog/clearscore-820-custom-badge-holders" class="text-link">
             Read the case study
-            <i class="fa-solid fa-arrow-right text-sm"></i>
           </a>
         </div>
       </div>
     </section>
 
     <section class="bg-surface py-20 sm:py-28">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="wrap">
         <div class="grid lg:grid-cols-[1fr_1.15fr] gap-12 items-center">
           <div>
-            <p class="text-accent font-semibold tracking-[0.2em] uppercase text-sm mb-4">Made For Working Teams</p>
             <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mb-6">Branded holders for the people wearing them</h2>
             <p class="text-text-muted text-lg leading-relaxed mb-6">
               Generic plastic sleeves do the job, but they rarely feel like part of a team day, office rollout, or event. Fusion Creations makes custom ID card holders with your company colours, logo, text, and individual names built into the design.
@@ -335,26 +329,22 @@
     </section>
 
     <section class="bg-page py-20 sm:py-28">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="wrap">
         <div class="text-center max-w-3xl mx-auto mb-14">
-          <p class="text-accent font-semibold tracking-[0.2em] uppercase text-sm mb-4">Customisation</p>
           <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mb-4">What can be customised?</h2>
           <p class="text-text-muted text-lg leading-relaxed">The holder can be built around the details your team needs on the day.</p>
         </div>
 
         <div class="grid md:grid-cols-3 gap-6">
-          <div class="bg-card border border-border rounded-lg p-6">
-            <i class="fa-solid fa-palette text-accent text-2xl mb-5"></i>
+          <div class="panel">
             <h3 class="font-bold text-xl mb-3">Colours &amp; finish</h3>
             <p class="text-text-muted leading-relaxed">Choose holder colours, logo colours, text colours, and finish options that fit your brand palette.</p>
           </div>
-          <div class="bg-card border border-border rounded-lg p-6">
-            <i class="fa-solid fa-id-card text-accent text-2xl mb-5"></i>
+          <div class="panel">
             <h3 class="font-bold text-xl mb-3">Names &amp; roles</h3>
             <p class="text-text-muted leading-relaxed">Add individual names, departments, role labels, company names, or event-specific details.</p>
           </div>
-          <div class="bg-card border border-border rounded-lg p-6">
-            <i class="fa-solid fa-building text-accent text-2xl mb-5"></i>
+          <div class="panel">
             <h3 class="font-bold text-xl mb-3">Logo &amp; branding</h3>
             <p class="text-text-muted leading-relaxed">Build your logo or simple brand mark into the holder so it looks intentional, not stuck on afterwards.</p>
           </div>
@@ -363,31 +353,30 @@
     </section>
 
     <section class="bg-surface py-20 sm:py-28">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="wrap">
         <div class="grid lg:grid-cols-2 gap-12 items-start">
           <div>
-            <p class="text-accent font-semibold tracking-[0.2em] uppercase text-sm mb-4">Use Cases</p>
             <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mb-6">Custom holders for events, offices, onboarding, and visitor passes</h2>
             <p class="text-text-muted text-lg leading-relaxed mb-8">
               These holders work best when the badge needs to feel part of the day: a launch event, conference, team day, office rollout, onboarding pack, or branded visitor system.
             </p>
-            <a href="#quote" data-track-cta="quote" data-track-location="use_cases" class="inline-block bg-accent hover:bg-accent-hover text-page font-semibold px-8 py-3 rounded-lg transition-colors">Get a Free Mock-up</a>
+            <a href="#quote" data-track-cta="quote" data-track-location="use_cases" class="btn">Get a Free Mock-up</a>
           </div>
 
           <div class="grid sm:grid-cols-2 gap-4">
-            <a href="/event-badge-holders/" class="block bg-card border border-border rounded-lg p-5 hover:border-accent/50 transition-colors">
+            <a href="/event-badge-holders/" class="block panel">
               <h3 class="font-semibold text-lg mb-2">Corporate events</h3>
               <p class="text-text-muted">Make attendee badges feel like part of the event design.</p>
             </a>
-            <div class="bg-card border border-border rounded-lg p-5">
+            <div class="panel">
               <h3 class="font-semibold text-lg mb-2">Office teams</h3>
               <p class="text-text-muted">Give staff badges a consistent, branded look.</p>
             </div>
-            <a href="/event-badge-holders/" class="block bg-card border border-border rounded-lg p-5 hover:border-accent/50 transition-colors">
+            <a href="/event-badge-holders/" class="block panel">
               <h3 class="font-semibold text-lg mb-2">Conferences</h3>
               <p class="text-text-muted">Use colour and role details to make badges easier to scan.</p>
             </a>
-            <div class="bg-card border border-border rounded-lg p-5">
+            <div class="panel">
               <h3 class="font-semibold text-lg mb-2">Onboarding packs</h3>
               <p class="text-text-muted">Add personalisation for new starters and internal teams.</p>
             </div>
@@ -397,38 +386,35 @@
     </section>
 
     <section id="pricing" class="bg-surface py-20 sm:py-28" data-track-view="pricing">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="wrap">
         <div class="grid lg:grid-cols-[0.85fr_1.15fr] gap-12 items-start">
           <div>
-            <p class="text-accent font-semibold tracking-[0.2em] uppercase text-sm mb-4">Order Guide</p>
             <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mb-6">Pricing, samples, and what changes the quote</h2>
             <p class="text-text-muted text-lg leading-relaxed mb-6">
               The starting prices are simple, but the final quote depends on quantity, colours, logo detail, individual names, and deadline. A rough brief is enough to get a sensible first price.
             </p>
             <div class="flex flex-col sm:flex-row gap-4">
-              <a href="/downloads/custom-badge-holder-spec-sheet.pdf" class="inline-flex items-center justify-center gap-2 border-2 border-accent text-accent hover:bg-accent hover:text-page font-semibold px-6 py-3 rounded-lg transition-colors">
-                <i class="fa-solid fa-file-pdf text-sm"></i>
+              <a href="/downloads/custom-badge-holder-spec-sheet.pdf" class="btn btn--line">
                 Download spec sheet
               </a>
-              <a href="/blog/event-badge-holder-checklist" class="inline-flex items-center justify-center gap-2 text-accent hover:text-accent-hover font-semibold px-6 py-3 transition-colors">
+              <a href="/blog/event-badge-holder-checklist" class="text-link">
                 Read the event checklist
-                <i class="fa-solid fa-arrow-right text-sm"></i>
               </a>
             </div>
           </div>
           <div class="grid md:grid-cols-3 gap-5">
-            <div class="bg-card border border-border rounded-lg p-6">
-              <p class="text-accent font-semibold text-sm mb-3">Logo-only holders</p>
+            <div class="panel">
+              <p class="font-semibold mb-3">Logo-only holders</p>
               <p class="text-4xl font-bold mb-4">from &pound;5.50</p>
               <p class="text-text-muted leading-relaxed">For batches where each holder uses the same logo and shared design.</p>
             </div>
-            <div class="bg-card border border-border rounded-lg p-6">
-              <p class="text-accent font-semibold text-sm mb-3">Personalised holders</p>
+            <div class="panel">
+              <p class="font-semibold mb-3">Personalised holders</p>
               <p class="text-4xl font-bold mb-4">from &pound;6</p>
               <p class="text-text-muted leading-relaxed">For individual names, roles, departments, teams, or partner companies.</p>
             </div>
-            <div class="bg-card border border-border rounded-lg p-6">
-              <p class="text-accent font-semibold text-sm mb-3">Sample first</p>
+            <div class="panel">
+              <p class="font-semibold mb-3">Sample first</p>
               <p class="text-4xl font-bold mb-4">&pound;5</p>
               <p class="text-text-muted leading-relaxed">Plus postage. Check the finish and fit first, and I take the &pound;5 off if you place a full order.</p>
             </div>
@@ -438,9 +424,8 @@
     </section>
 
     <section id="proof" class="bg-page py-20 sm:py-28" data-track-view="proof">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="wrap">
         <div class="text-center max-w-3xl mx-auto mb-14">
-          <p class="text-accent font-semibold tracking-[0.2em] uppercase text-sm mb-4">Proof</p>
           <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mb-4">Used by teams at ClearScore and American Express</h2>
           <p class="text-text-muted text-lg leading-relaxed">Recent projects cover smaller repeat orders as well as hundreds of personalised badge holders for a single event.</p>
         </div>
@@ -449,7 +434,7 @@
           <a href="/blog/clearscore-820-custom-badge-holders" class="block bg-card border border-border rounded-lg overflow-hidden hover:border-accent/50 transition-colors">
             <img src="../img/clearscore-proof.jpg" alt="ClearScore team custom ID card holders" class="w-full h-64 object-cover" width="800" height="825" loading="lazy" decoding="async">
             <div class="p-6">
-              <p class="text-accent font-semibold text-sm mb-2">Case Study</p>
+              <p class="font-semibold mb-2">Case Study</p>
               <h3 class="font-bold text-xl mb-3">820 personalised badge holders for ClearScore</h3>
               <p class="text-text-muted leading-relaxed">A large event order with individual names, partner details, and team colours delivered in a 6-week window.</p>
             </div>
@@ -457,19 +442,16 @@
           <a href="/blog/amex-custom-badge-holders" class="block bg-card border border-border rounded-lg overflow-hidden hover:border-accent/50 transition-colors">
             <img src="../img/amex-proof.jpg" alt="American Express custom ID card holders" class="w-full h-64 object-cover" width="720" height="862" loading="lazy" decoding="async">
             <div class="p-6">
-              <p class="text-accent font-semibold text-sm mb-2">Case Study</p>
+              <p class="font-semibold mb-2">Case Study</p>
               <h3 class="font-bold text-xl mb-3">150+ holders and repeat orders for American Express</h3>
               <p class="text-text-muted leading-relaxed">A referral-led project that led to further orders for personalised holders and related branded products.</p>
             </div>
           </a>
         </div>
         <div class="max-w-2xl mx-auto mt-10">
-          <blockquote class="bg-card border border-border rounded-xl p-8">
+          <blockquote class="panel">
             <p class="text-text-muted text-lg leading-relaxed mb-6">"Rhys created some bespoke ID holders for our team and we worked on the design ideas, what colour shades and materials could be possible to work within our budget and timeframe. Rhys even kindly shared videos and mock ups plus some sample ones, to help us decide on final designs and the team loved them! They have lasted well and other colleagues often ask where we got them from, a great service."</p>
             <footer class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center">
-                <i class="fa-solid fa-building text-accent text-sm"></i>
-              </div>
               <div>
                 <p class="text-text-primary font-semibold">American Express</p>
                 <p class="text-text-subtle text-sm">Internal Events Team</p>
@@ -481,37 +463,36 @@
     </section>
 
     <section class="bg-surface py-20 sm:py-28">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="wrap">
         <div class="grid lg:grid-cols-[0.85fr_1.15fr] gap-12">
           <div>
-            <p class="text-accent font-semibold tracking-[0.2em] uppercase text-sm mb-4">How It Works</p>
             <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mb-6">A simple route from idea to finished holders</h2>
             <p class="text-text-muted text-lg leading-relaxed">Send the rough details first. I will use them to price the job and put together a simple mock-up before you decide.</p>
           </div>
           <div class="space-y-5">
-            <div class="flex gap-4">
-              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent text-page font-bold">1</span>
+            <div class="step">
+              <span class="step__number">1</span>
               <div>
                 <h3 class="font-bold text-xl mb-1">Send logo, colours, quantity, and deadline</h3>
                 <p class="text-text-muted">A rough brief is enough to start: brand files, expected quantity, event date, and any personalisation needs.</p>
               </div>
             </div>
-            <div class="flex gap-4">
-              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent text-page font-bold">2</span>
+            <div class="step">
+              <span class="step__number">2</span>
               <div>
                 <h3 class="font-bold text-xl mb-1">Get a quote and simple mock-up</h3>
                 <p class="text-text-muted">I will reply with the likely price, any artwork questions, and a simple mock-up based on your company branding.</p>
               </div>
             </div>
-            <div class="flex gap-4">
-              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent text-page font-bold">3</span>
+            <div class="step">
+              <span class="step__number">3</span>
               <div>
                 <h3 class="font-bold text-xl mb-1">Try a sample</h3>
                 <p class="text-text-muted">Order a printed sample for &pound;5 plus postage to check the finish and fit. The &pound;5 comes off your full order. You can skip this if time is short.</p>
               </div>
             </div>
-            <div class="flex gap-4">
-              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent text-page font-bold">4</span>
+            <div class="step">
+              <span class="step__number">4</span>
               <div>
                 <h3 class="font-bold text-xl mb-1">Approve production</h3>
                 <p class="text-text-muted">Once you approve the design and list of names, I produce, check, pack, and ship the holders.</p>
@@ -525,120 +506,82 @@
     <section id="faq" class="bg-page py-20 sm:py-28">
       <div class="max-w-4xl mx-auto px-4 sm:px-6">
         <div class="text-center mb-12">
-          <p class="text-accent font-semibold tracking-[0.2em] uppercase text-sm mb-4">FAQ</p>
           <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">Custom ID card holder questions</h2>
         </div>
 
         <div class="space-y-4">
-          <details class="group bg-card border border-border rounded-lg p-6">
-            <summary class="flex cursor-pointer items-center justify-between gap-4 font-semibold text-lg">
-              How much do custom ID card holders cost?
-              <i class="fa-solid fa-chevron-down text-text-subtle text-sm transition-transform group-open:rotate-180"></i>
-            </summary>
-            <p class="mt-4 text-text-muted leading-relaxed">Logo-only holders start from &pound;5.50 per unit. Holders with individual names or other personalisation start from &pound;6 per unit. Final pricing depends on quantity, colours, logo detail, and deadline.</p>
+          <details class="faq">
+            <summary>How much do custom ID card holders cost?</summary>
+            <p>Logo-only holders start from &pound;5.50 per unit. Holders with individual names or other personalisation start from &pound;6 per unit. Final pricing depends on quantity, colours, logo detail, and deadline.</p>
           </details>
-          <details class="group bg-card border border-border rounded-lg p-6">
-            <summary class="flex cursor-pointer items-center justify-between gap-4 font-semibold text-lg">
-              What is the minimum order quantity?
-              <i class="fa-solid fa-chevron-down text-text-subtle text-sm transition-transform group-open:rotate-180"></i>
-            </summary>
-            <p class="mt-4 text-text-muted leading-relaxed">The minimum order is 20 holders. You can also order a sample first to check the design and finish.</p>
+          <details class="faq">
+            <summary>What is the minimum order quantity?</summary>
+            <p>The minimum order is 20 holders. You can also order a sample first to check the design and finish.</p>
           </details>
-          <details class="group bg-card border border-border rounded-lg p-6">
-            <summary class="flex cursor-pointer items-center justify-between gap-4 font-semibold text-lg">
-              Can I order a sample first?
-              <i class="fa-solid fa-chevron-down text-text-subtle text-sm transition-transform group-open:rotate-180"></i>
-            </summary>
-            <p class="mt-4 text-text-muted leading-relaxed">Yes. A sample holder is &pound;5 plus postage. If you go on to place a full order, I take the &pound;5 off the total.</p>
+          <details class="faq">
+            <summary>Can I order a sample first?</summary>
+            <p>Yes. A sample holder is &pound;5 plus postage. If you go on to place a full order, I take the &pound;5 off the total.</p>
           </details>
-          <details class="group bg-card border border-border rounded-lg p-6">
-            <summary class="flex cursor-pointer items-center justify-between gap-4 font-semibold text-lg">
-              How durable are the holders, and what are they made from?
-              <i class="fa-solid fa-chevron-down text-text-subtle text-sm transition-transform group-open:rotate-180"></i>
-            </summary>
-            <p class="mt-4 text-text-muted leading-relaxed">They are 3D printed in PLA or PETG plastic. I have used my own holder every day for 4 years with no major signs of wear.</p>
+          <details class="faq">
+            <summary>How durable are the holders, and what are they made from?</summary>
+            <p>They are 3D printed in PLA or PETG plastic. I have used my own holder every day for 4 years with no major signs of wear.</p>
           </details>
-          <details class="group bg-card border border-border rounded-lg p-6">
-            <summary class="flex cursor-pointer items-center justify-between gap-4 font-semibold text-lg">
-              Do they fit standard access cards?
-              <i class="fa-solid fa-chevron-down text-text-subtle text-sm transition-transform group-open:rotate-180"></i>
-            </summary>
-            <p class="mt-4 text-text-muted leading-relaxed">Yes. The holders are made for standard credit card sized ID and access cards, also known as CR80. If your card is a different size or thickness, tell me and I can check the fit.</p>
+          <details class="faq">
+            <summary>Do they fit standard access cards?</summary>
+            <p>Yes. The holders are made for standard credit card sized ID and access cards, also known as CR80. If your card is a different size or thickness, tell me and I can check the fit.</p>
           </details>
-          <details class="group bg-card border border-border rounded-lg p-6">
-            <summary class="flex cursor-pointer items-center justify-between gap-4 font-semibold text-lg">
-              Do you supply lanyards or printed cards?
-              <i class="fa-solid fa-chevron-down text-text-subtle text-sm transition-transform group-open:rotate-180"></i>
-            </summary>
-            <p class="mt-4 text-text-muted leading-relaxed">I make the holders, and they have a slot for attaching a lanyard. I don't print the cards. If you need lanyards as well, mention it in your message and I'll let you know what I can offer.</p>
+          <details class="faq">
+            <summary>Do you supply lanyards or printed cards?</summary>
+            <p>I make the holders, and they have a slot for attaching a lanyard. I don't print the cards. If you need lanyards as well, mention it in your message and I'll let you know what I can offer.</p>
           </details>
-          <details class="group bg-card border border-border rounded-lg p-6">
-            <summary class="flex cursor-pointer items-center justify-between gap-4 font-semibold text-lg">
-              Can you deliver outside the UK?
-              <i class="fa-solid fa-chevron-down text-text-subtle text-sm transition-transform group-open:rotate-180"></i>
-            </summary>
-            <p class="mt-4 text-text-muted leading-relaxed">Yes. Delivery outside the UK is quoted separately and takes longer. Your country may also charge customs fees when the parcel arrives.</p>
+          <details class="faq">
+            <summary>Can you deliver outside the UK?</summary>
+            <p>Yes. Delivery outside the UK is quoted separately and takes longer. Your country may also charge customs fees when the parcel arrives.</p>
           </details>
-          <details class="group bg-card border border-border rounded-lg p-6">
-            <summary class="flex cursor-pointer items-center justify-between gap-4 font-semibold text-lg">
-              Can each holder have a different name?
-              <i class="fa-solid fa-chevron-down text-text-subtle text-sm transition-transform group-open:rotate-180"></i>
-            </summary>
-            <p class="mt-4 text-text-muted leading-relaxed">Yes. Each holder can have a different name, department, role, team colour, or company name. This is where 3D printing works well because personalisation does not need a separate mould for every design.</p>
+          <details class="faq">
+            <summary>Can each holder have a different name?</summary>
+            <p>Yes. Each holder can have a different name, department, role, team colour, or company name. This is where 3D printing works well because personalisation does not need a separate mould for every design.</p>
           </details>
-          <details class="group bg-card border border-border rounded-lg p-6">
-            <summary class="flex cursor-pointer items-center justify-between gap-4 font-semibold text-lg">
-              What logo file do you need?
-              <i class="fa-solid fa-chevron-down text-text-subtle text-sm transition-transform group-open:rotate-180"></i>
-            </summary>
-            <p class="mt-4 text-text-muted leading-relaxed">A vector file such as SVG, AI, EPS, or PDF is best. A clear PNG can also work for an early quote. If the logo is very detailed, I will let you know what may need simplifying for a clean print.</p>
+          <details class="faq">
+            <summary>What logo file do you need?</summary>
+            <p>A vector file such as SVG, AI, EPS, or PDF is best. A clear PNG can also work for an early quote. If the logo is very detailed, I will let you know what may need simplifying for a clean print.</p>
           </details>
-          <details class="group bg-card border border-border rounded-lg p-6">
-            <summary class="flex cursor-pointer items-center justify-between gap-4 font-semibold text-lg">
-              Can you match our brand colours?
-              <i class="fa-solid fa-chevron-down text-text-subtle text-sm transition-transform group-open:rotate-180"></i>
-            </summary>
-            <p class="mt-4 text-text-muted leading-relaxed">Yes. Send over brand colours or reference files and Fusion Creations can suggest the closest practical 3D printing colours for the body, logo, and text details.</p>
+          <details class="faq">
+            <summary>Can you match our brand colours?</summary>
+            <p>Yes. Send over brand colours or reference files and Fusion Creations can suggest the closest practical 3D printing colours for the body, logo, and text details.</p>
           </details>
-          <details class="group bg-card border border-border rounded-lg p-6">
-            <summary class="flex cursor-pointer items-center justify-between gap-4 font-semibold text-lg">
-              How long does production take?
-              <i class="fa-solid fa-chevron-down text-text-subtle text-sm transition-transform group-open:rotate-180"></i>
-            </summary>
-            <p class="mt-4 text-text-muted leading-relaxed">Lead time depends on quantity, design complexity, and deadline. I can often produce smaller batches in 1 to 2 weeks. Larger personalised batches can need several weeks.</p>
+          <details class="faq">
+            <summary>How long does production take?</summary>
+            <p>Lead time depends on quantity, design complexity, and deadline. I can often produce smaller batches in 1 to 2 weeks. Larger personalised batches can need several weeks.</p>
           </details>
-          <details class="group bg-card border border-border rounded-lg p-6">
-            <summary class="flex cursor-pointer items-center justify-between gap-4 font-semibold text-lg">
-              What happens after I submit the form?
-              <i class="fa-solid fa-chevron-down text-text-subtle text-sm transition-transform group-open:rotate-180"></i>
-            </summary>
-            <p class="mt-4 text-text-muted leading-relaxed">I will reply with pricing, the next step, and a simple mock-up if there is enough detail to work from. A rough quantity, logo, preferred colours, deadline, and whether each holder needs a name is enough to start.</p>
+          <details class="faq">
+            <summary>What happens after I submit the form?</summary>
+            <p>I will reply with pricing, the next step, and a simple mock-up if there is enough detail to work from. A rough quantity, logo, preferred colours, deadline, and whether each holder needs a name is enough to start.</p>
           </details>
         </div>
       </div>
     </section>
 
     <section id="quote" class="bg-surface py-20 sm:py-28" data-track-view="quote_form">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="wrap">
         <div class="text-center max-w-3xl mx-auto mb-14">
-          <p class="text-accent font-semibold tracking-[0.2em] uppercase text-sm mb-4">Ready To Start?</p>
           <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mb-6">Get a free badge holder mock-up</h2>
           <p class="text-text-muted text-lg leading-relaxed">Tell me the rough quantity, deadline, brand colours, and whether each holder needs individual names. I will come back with pricing and a simple design direction before anything is made.</p>
         </div>
 
         <div class="grid md:grid-cols-3 gap-6 mb-14" aria-label="Order examples">
-          <a href="/blog/clearscore-820-custom-badge-holders" class="block bg-card border border-border rounded-lg p-6 hover:border-accent/50 transition-colors">
-            <p class="text-accent font-semibold text-sm mb-2">ClearScore</p>
+          <a href="/blog/clearscore-820-custom-badge-holders" class="block panel">
+            <p class="font-semibold mb-2">ClearScore</p>
             <h3 class="font-bold text-xl mb-3">820 personalised holders</h3>
             <p class="text-text-muted leading-relaxed">Produced for a large event order with names, partner details, and team colours.</p>
           </a>
-          <a href="/blog/amex-custom-badge-holders" class="block bg-card border border-border rounded-lg p-6 hover:border-accent/50 transition-colors">
-            <p class="text-accent font-semibold text-sm mb-2">American Express</p>
+          <a href="/blog/amex-custom-badge-holders" class="block panel">
+            <p class="font-semibold mb-2">American Express</p>
             <h3 class="font-bold text-xl mb-3">Repeat branded orders</h3>
             <p class="text-text-muted leading-relaxed">Used for personalised badge holders and related branded 3D printed products.</p>
           </a>
-          <div class="bg-card border border-border rounded-lg p-6">
-            <p class="text-accent font-semibold text-sm mb-2">Made For Team Orders</p>
+          <div class="panel">
+            <p class="font-semibold mb-2">Made For Team Orders</p>
             <h3 class="font-bold text-xl mb-3">From 20 units</h3>
             <p class="text-text-muted leading-relaxed">Made for corporate events, onboarding, staff badges, conferences, and visitor passes.</p>
           </div>
@@ -647,12 +590,9 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
           <div>
             <div class="flex items-start gap-4 mb-6">
-              <div class="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center flex-shrink-0 mt-1">
-                <i class="fa-solid fa-envelope text-accent"></i>
-              </div>
               <div>
                 <h3 class="font-semibold text-lg mb-1">Prefer email?</h3>
-                <a href="mailto:contact.fusioncreations@gmail.com" class="text-accent hover:text-accent-hover transition-colors break-all">
+                <a href="mailto:contact.fusioncreations@gmail.com" class="text-link">
                   contact.fusioncreations@gmail.com
                 </a>
               </div>
@@ -660,8 +600,8 @@
             <p class="text-text-muted leading-relaxed mb-6">
               A rough brief is enough to start. Useful details include quantity, event date, logo files, brand colours, whether each holder needs a different name, and where the finished order needs shipping.
             </p>
-            <div class="bg-card border border-border rounded-lg p-5 mb-6">
-              <p class="text-accent font-semibold text-sm mb-4">What happens after you enquire</p>
+            <div class="panel mb-6">
+              <p class="font-semibold mb-4">What happens after you enquire</p>
               <ol class="space-y-3 text-text-muted">
                 <li class="flex gap-3">
                   <span class="text-accent font-bold">1</span>
@@ -677,8 +617,8 @@
                 </li>
               </ol>
             </div>
-            <div class="bg-card border border-border rounded-lg p-5 mb-6">
-              <p class="text-accent font-semibold text-sm mb-4">Guide pricing</p>
+            <div class="panel mb-6">
+              <p class="font-semibold mb-4">Guide pricing</p>
               <div class="space-y-4">
                 <div class="flex items-start justify-between gap-4">
                   <div>
@@ -703,17 +643,16 @@
                 </div>
               </div>
               <p class="text-text-subtle text-sm mt-4">Final pricing depends on quantity, colours, logo detail, and deadline.</p>
-              <a href="/downloads/custom-badge-holder-spec-sheet.pdf" class="inline-flex items-center gap-2 text-accent hover:text-accent-hover font-semibold text-sm mt-4">
+              <a href="/downloads/custom-badge-holder-spec-sheet.pdf" class="text-link">
                 Download the one-page spec sheet
-                <i class="fa-solid fa-arrow-right text-xs"></i>
               </a>
             </div>
             <div class="grid sm:grid-cols-2 gap-4">
-              <div class="bg-card border border-border rounded-lg p-5">
+              <div class="panel">
                 <p class="text-2xl font-bold text-text-primary mb-1">24h</p>
                 <p class="text-text-muted text-sm">Typical first reply</p>
               </div>
-              <div class="bg-card border border-border rounded-lg p-5">
+              <div class="panel">
                 <p class="text-2xl font-bold text-text-primary mb-1">20</p>
                 <p class="text-text-muted text-sm">Minimum order</p>
               </div>
@@ -735,24 +674,24 @@
               <label>Don't fill this out: <input name="bot-field"></label>
             </p>
             <div>
-              <label for="name" class="block text-sm font-semibold mb-2">Name</label>
+              <label for="name" class="field-label">Name</label>
               <input type="text" id="name" name="name" autocomplete="name" required placeholder="Your name"
-                class="glow-input w-full bg-card border border-border rounded-lg px-4 py-3 text-text-primary placeholder-text-subtle focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-shadow">
+                class="field">
             </div>
             <div>
-              <label for="email" class="block text-sm font-semibold mb-2">Email</label>
+              <label for="email" class="field-label">Email</label>
               <input type="email" id="email" name="email" autocomplete="email" required placeholder="you@example.com"
-                class="glow-input w-full bg-card border border-border rounded-lg px-4 py-3 text-text-primary placeholder-text-subtle focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-shadow">
+                class="field">
             </div>
             <div>
-              <label for="company" class="block text-sm font-semibold mb-2">Company <span class="text-text-subtle font-normal">(optional)</span></label>
+              <label for="company" class="field-label">Company <span>(optional)</span></label>
               <input type="text" id="company" name="company" autocomplete="organization" placeholder="Company or organisation"
-                class="glow-input w-full bg-card border border-border rounded-lg px-4 py-3 text-text-primary placeholder-text-subtle focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-shadow">
+                class="field">
             </div>
             <div>
-              <label for="quantity" class="block text-sm font-semibold mb-2">Approx. quantity</label>
+              <label for="quantity" class="field-label">Approx. quantity</label>
               <select id="quantity" name="quantity" required
-                class="glow-input w-full bg-card border border-border rounded-lg px-4 py-3 text-text-primary focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-shadow">
+                class="field">
                 <option value="">Select range</option>
                 <option value="sample_only">Just a sample for now</option>
                 <option value="20_49">20 to 49</option>
@@ -765,14 +704,14 @@
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div>
-                <label for="deadline" class="block text-sm font-semibold mb-2">Deadline / event date <span class="text-text-subtle font-normal">(optional)</span></label>
+                <label for="deadline" class="field-label">Deadline / event date <span>(optional)</span></label>
                 <input type="date" id="deadline" name="deadline"
-                  class="glow-input w-full bg-card border border-border rounded-lg px-4 py-3 text-text-primary focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-shadow">
+                  class="field">
               </div>
               <div>
-                <label for="personalisation" class="block text-sm font-semibold mb-2">Individual names?</label>
+                <label for="personalisation" class="field-label">Individual names?</label>
                 <select id="personalisation" name="individual_names" required
-                  class="glow-input w-full bg-card border border-border rounded-lg px-4 py-3 text-text-primary focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-shadow">
+                  class="field">
                   <option value="">Select one</option>
                   <option value="yes">Yes</option>
                   <option value="no">No</option>
@@ -781,20 +720,20 @@
               </div>
             </div>
             <div>
-              <label for="message" class="block text-sm font-semibold mb-2">Project details</label>
+              <label for="message" class="field-label">Project details</label>
               <textarea id="message" name="message" required rows="5" placeholder="Tell me about your colours, logo, event, deadline, or anything else that matters..."
-                class="glow-input w-full bg-card border border-border rounded-lg px-4 py-3 text-text-primary placeholder-text-subtle focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-shadow resize-y"></textarea>
+                class="field"></textarea>
             </div>
             <div>
-              <label for="logo-file" class="block text-sm font-semibold mb-2">Logo file <span class="text-text-subtle font-normal">(optional)</span></label>
+              <label for="logo-file" class="field-label">Logo file <span>(optional)</span></label>
               <input type="file" id="logo-file" name="logo_file" accept=".svg,.ai,.eps,.pdf,.png,.jpg,.jpeg" aria-describedby="logo-file-help"
-                class="glow-input block w-full bg-card border border-border rounded-lg px-4 py-3 text-text-muted file:mr-4 file:rounded-md file:border-0 file:bg-accent file:px-4 file:py-2 file:text-sm file:font-semibold file:text-page hover:file:bg-accent-hover focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-shadow">
+                class="field">
               <p id="logo-file-help" class="text-text-subtle text-sm mt-2">SVG, AI, EPS or PDF is best. PNG and JPG are fine for a mock-up. Up to 7 MB.</p>
             </div>
             <div>
-              <label for="heard-about" class="block text-sm font-semibold mb-2">How did you hear about me? <span class="text-text-subtle font-normal">(optional)</span></label>
+              <label for="heard-about" class="field-label">How did you hear about me? <span>(optional)</span></label>
               <select id="heard-about" name="heard_about"
-                class="glow-input w-full bg-card border border-border rounded-lg px-4 py-3 text-text-primary focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-shadow">
+                class="field">
                 <option value="">Select one</option>
                 <option value="search">Google or another search</option>
                 <option value="ai_assistant">ChatGPT or another AI assistant</option>
@@ -807,7 +746,7 @@
             </div>
             <button type="submit"
               data-track-cta="quote" data-track-location="quote_form_submit"
-              class="glow-btn w-full sm:w-auto bg-accent hover:bg-accent-hover text-page font-semibold px-8 py-3 rounded-lg">
+              class="btn">
               Get My Free Mock-up
             </button>
           </form>
@@ -816,17 +755,20 @@
     </section>
   </main>
 
-  <footer class="bg-surface border-t border-border py-6">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center text-text-subtle text-sm">
-      &copy; <span id="year"></span> Fusion Creations. All rights reserved.
-      <span class="mx-2">|</span>
-      <a href="/privacy.html" class="hover:text-accent transition-colors">Privacy &amp; cookies</a>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>&copy; <span id="year">2026</span> Fusion Creations, UK</p>
+      <a href="/custom-id-card-holders/">ID card holders</a>
+      <a href="/event-badge-holders/">Event badges</a>
+      <a href="/blog/">Blog</a>
+      <a href="/privacy.html">Privacy &amp; cookies</a>
+      <a href="mailto:contact.fusioncreations@gmail.com">contact.fusioncreations@gmail.com</a>
     </div>
   </footer>
 
+  <script src="../js/nav.js?v=20261226-1" defer></script>
   <script src="../js/consent.js?v=20260529-1" defer></script>
   <script src="../js/lead-form.js?v=20261222-1" defer></script>
   <script src="../js/page-insights.js?v=20261222-1" defer></script>
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>

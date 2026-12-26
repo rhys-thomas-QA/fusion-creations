@@ -66,34 +66,38 @@
     gtag('config', 'AW-18013443650');
   </script>
 
+  <link rel="preload" as="font" href="../fonts/schibsted-grotesk.woff2" type="font/woff2" crossorigin>
   <link rel="icon" href="../img/favicon.png" type="image/png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="../css/tailwind.css?v=20260530-1">
-  <link rel="stylesheet" href="../css/styles.css?v=20260530-1">
+  <link rel="stylesheet" href="../css/tailwind.css?v=20261226-1">
+  <link rel="stylesheet" href="../css/styles.css?v=20261226-1">
 </head>
 <body class="bg-page text-text-primary font-sans">
-  <header class="fixed top-0 left-0 w-full z-50 bg-surface/80 backdrop-blur-lg nav-scrolled">
-    <nav class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
-      <a href="/" class="text-xl font-bold tracking-tight">
-        <span class="text-accent">Fusion</span> Creations
-      </a>
-      <ul class="hidden md:flex items-center gap-6 text-sm font-semibold">
-        <li><a href="/" class="text-text-muted hover:text-accent transition-colors">Home</a></li>
-        <li><a href="/custom-id-card-holders/" class="text-text-muted hover:text-accent transition-colors">ID Card Holders</a></li>
-        <li><a href="mailto:contact.fusioncreations@gmail.com" class="text-text-muted hover:text-accent transition-colors">Email</a></li>
-      </ul>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="wrap site-header__row" aria-label="Main">
+      <a class="site-header__name" href="/">Fusion Creations</a>
+      <div class="site-header__links">
+        <a href="/custom-id-card-holders/">ID card holders</a>
+        <a href="/event-badge-holders/">Event badges</a>
+        <a href="/#designer">Design yours</a>
+        <a href="/blog/">Blog</a>
+      </div>
+      <a class="btn btn--small" href="/#contact" data-track-cta="quote" data-track-location="header">Get a free mock-up</a>
+      <button id="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu"><svg class="menu-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg><svg class="menu-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </nav>
+    <div id="mobile-menu" hidden>
+      <a href="/custom-id-card-holders/">ID card holders</a>
+      <a href="/event-badge-holders/">Event badges</a>
+      <a href="/#designer">Design yours</a>
+      <a href="/blog/">Blog</a>
+    </div>
   </header>
 
-  <main class="pt-24">
+  <main id="main" class="pt-24">
     <section class="py-12 sm:py-16">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="wrap">
         <div class="grid lg:grid-cols-[1.1fr_0.9fr] gap-10 items-center">
           <div>
-            <p class="text-accent font-semibold tracking-[0.2em] uppercase text-sm mb-5">Follow-up Form</p>
             <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight mb-6">
               Production details for your ID card holders
             </h1>
@@ -112,7 +116,7 @@
     </section>
 
     <section class="bg-surface border-y border-border py-8">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="wrap">
         <div class="grid md:grid-cols-4 gap-5">
           <div>
             <p class="font-semibold mb-2">Logo file</p>
@@ -152,11 +156,8 @@
             <label>Don't fill this out: <input name="bot-field"></label>
           </p>
 
-          <section class="bg-card border border-border rounded-lg p-6 sm:p-8">
+          <section class="panel">
             <div class="flex items-start gap-4 mb-6">
-              <div class="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center flex-shrink-0">
-                <i class="fa-solid fa-user text-accent"></i>
-              </div>
               <div>
                 <h2 class="text-xl font-bold">Your details</h2>
                 <p class="text-text-muted text-sm mt-1">So I can match this to the quote or email thread.</p>
@@ -164,33 +165,30 @@
             </div>
             <div class="grid sm:grid-cols-2 gap-5">
               <div>
-                <label for="production-name" class="block text-sm font-semibold mb-2">Name</label>
+                <label for="production-name" class="field-label">Name</label>
                 <input type="text" id="production-name" name="name" autocomplete="name" required
-                  class="glow-input w-full bg-card border border-border rounded-lg px-4 py-3 text-text-primary placeholder-text-subtle focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-shadow">
+                  class="field">
               </div>
               <div>
-                <label for="production-email" class="block text-sm font-semibold mb-2">Email</label>
+                <label for="production-email" class="field-label">Email</label>
                 <input type="email" id="production-email" name="email" autocomplete="email" required
-                  class="glow-input w-full bg-card border border-border rounded-lg px-4 py-3 text-text-primary placeholder-text-subtle focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-shadow">
+                  class="field">
               </div>
               <div>
-                <label for="production-company" class="block text-sm font-semibold mb-2">Company <span class="text-text-subtle font-normal">(optional)</span></label>
+                <label for="production-company" class="field-label">Company <span>(optional)</span></label>
                 <input type="text" id="production-company" name="company" autocomplete="organization"
-                  class="glow-input w-full bg-card border border-border rounded-lg px-4 py-3 text-text-primary placeholder-text-subtle focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-shadow">
+                  class="field">
               </div>
               <div>
-                <label for="quote-reference" class="block text-sm font-semibold mb-2">Quote or project reference <span class="text-text-subtle font-normal">(optional)</span></label>
+                <label for="quote-reference" class="field-label">Quote or project reference <span>(optional)</span></label>
                 <input type="text" id="quote-reference" name="quote_reference" placeholder="If you have one"
-                  class="glow-input w-full bg-card border border-border rounded-lg px-4 py-3 text-text-primary placeholder-text-subtle focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-shadow">
+                  class="field">
               </div>
             </div>
           </section>
 
-          <section class="bg-card border border-border rounded-lg p-6 sm:p-8">
+          <section class="panel">
             <div class="flex items-start gap-4 mb-6">
-              <div class="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center flex-shrink-0">
-                <i class="fa-solid fa-list-check text-accent"></i>
-              </div>
               <div>
                 <h2 class="text-xl font-bold">Order details</h2>
                 <p class="text-text-muted text-sm mt-1">A rough answer is fine if the final details are still moving.</p>
@@ -198,38 +196,35 @@
             </div>
             <div class="grid sm:grid-cols-2 gap-5">
               <div>
-                <label for="confirmed-quantity" class="block text-sm font-semibold mb-2">Confirmed or expected quantity</label>
+                <label for="confirmed-quantity" class="field-label">Confirmed or expected quantity</label>
                 <input type="number" id="confirmed-quantity" name="confirmed_quantity" min="1" step="1" required placeholder="For example, 120"
-                  class="glow-input w-full bg-card border border-border rounded-lg px-4 py-3 text-text-primary placeholder-text-subtle focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-shadow">
+                  class="field">
               </div>
               <div>
-                <label for="production-deadline" class="block text-sm font-semibold mb-2">Deadline or event date <span class="text-text-subtle font-normal">(optional)</span></label>
+                <label for="production-deadline" class="field-label">Deadline or event date <span>(optional)</span></label>
                 <input type="date" id="production-deadline" name="deadline"
-                  class="glow-input w-full bg-card border border-border rounded-lg px-4 py-3 text-text-primary focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-shadow">
+                  class="field">
               </div>
               <div>
-                <label for="body-colour" class="block text-sm font-semibold mb-2">Holder body colour</label>
+                <label for="body-colour" class="field-label">Holder body colour</label>
                 <input type="text" id="body-colour" name="body_colour" required placeholder="For example, black"
-                  class="glow-input w-full bg-card border border-border rounded-lg px-4 py-3 text-text-primary placeholder-text-subtle focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-shadow">
+                  class="field">
               </div>
               <div>
-                <label for="details-colour" class="block text-sm font-semibold mb-2">Logo and name colour</label>
+                <label for="details-colour" class="field-label">Logo and name colour</label>
                 <input type="text" id="details-colour" name="details_colour" required placeholder="For example, white"
-                  class="glow-input w-full bg-card border border-border rounded-lg px-4 py-3 text-text-primary placeholder-text-subtle focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-shadow">
+                  class="field">
               </div>
             </div>
             <div class="mt-5">
-              <label for="design-notes" class="block text-sm font-semibold mb-2">Design notes <span class="text-text-subtle font-normal">(optional)</span></label>
+              <label for="design-notes" class="field-label">Design notes <span>(optional)</span></label>
               <textarea id="design-notes" name="design_notes" rows="4" placeholder="Anything you want me to know before I prepare the proof."
-                class="glow-input w-full bg-card border border-border rounded-lg px-4 py-3 text-text-primary placeholder-text-subtle focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-shadow resize-y"></textarea>
+                class="field"></textarea>
             </div>
           </section>
 
-          <section class="bg-card border border-border rounded-lg p-6 sm:p-8">
+          <section class="panel">
             <div class="flex items-start gap-4 mb-6">
-              <div class="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center flex-shrink-0">
-                <i class="fa-solid fa-file-arrow-up text-accent"></i>
-              </div>
               <div>
                 <h2 class="text-xl font-bold">Files</h2>
                 <p class="text-text-muted text-sm mt-1">If a file is too large for this form, email it to me instead.</p>
@@ -237,21 +232,21 @@
             </div>
             <div class="grid sm:grid-cols-2 gap-5">
               <div>
-                <label for="logo-file" class="block text-sm font-semibold mb-2">Logo or artwork file <span class="text-text-subtle font-normal">(optional)</span></label>
+                <label for="logo-file" class="field-label">Logo or artwork file <span>(optional)</span></label>
                 <input type="file" id="logo-file" name="logo_file" accept=".svg,.pdf,.png,.jpg,.jpeg"
-                  class="glow-input block w-full bg-card border border-border rounded-lg px-4 py-3 text-text-muted file:mr-4 file:rounded-md file:border-0 file:bg-accent file:px-4 file:py-2 file:text-sm file:font-semibold file:text-page hover:file:bg-accent-hover focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-shadow">
+                  class="field">
               </div>
               <div>
-                <label for="names-file" class="block text-sm font-semibold mb-2">Names spreadsheet <span class="text-text-subtle font-normal">(optional)</span></label>
+                <label for="names-file" class="field-label">Names spreadsheet <span>(optional)</span></label>
                 <input type="file" id="names-file" name="names_file" accept=".csv,.xlsx,.xls"
-                  class="glow-input block w-full bg-card border border-border rounded-lg px-4 py-3 text-text-muted file:mr-4 file:rounded-md file:border-0 file:bg-accent file:px-4 file:py-2 file:text-sm file:font-semibold file:text-page hover:file:bg-accent-hover focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-shadow">
+                  class="field">
               </div>
             </div>
             <div class="grid sm:grid-cols-2 gap-5 mt-5">
               <div>
-                <label for="personalisation-needed" class="block text-sm font-semibold mb-2">Do the holders need individual names?</label>
+                <label for="personalisation-needed" class="field-label">Do the holders need individual names?</label>
                 <select id="personalisation-needed" name="individual_names" required
-                  class="glow-input w-full bg-card border border-border rounded-lg px-4 py-3 text-text-primary focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-shadow">
+                  class="field">
                   <option value="">Select one</option>
                   <option value="yes">Yes</option>
                   <option value="no">No</option>
@@ -259,32 +254,29 @@
                 </select>
               </div>
               <div>
-                <label for="name-format" class="block text-sm font-semibold mb-2">Name format <span class="text-text-subtle font-normal">(optional)</span></label>
+                <label for="name-format" class="field-label">Name format <span>(optional)</span></label>
                 <input type="text" id="name-format" name="name_format" placeholder="For example, first name and surname"
-                  class="glow-input w-full bg-card border border-border rounded-lg px-4 py-3 text-text-primary placeholder-text-subtle focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-shadow">
+                  class="field">
               </div>
             </div>
           </section>
 
-          <section class="bg-card border border-border rounded-lg p-6 sm:p-8">
+          <section class="panel">
             <div class="flex items-start gap-4 mb-6">
-              <div class="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center flex-shrink-0">
-                <i class="fa-solid fa-truck text-accent"></i>
-              </div>
               <div>
                 <h2 class="text-xl font-bold">Delivery and approval</h2>
                 <p class="text-text-muted text-sm mt-1">This helps avoid back-and-forth once you approve the design.</p>
               </div>
             </div>
             <div>
-              <label for="delivery-address" class="block text-sm font-semibold mb-2">Delivery address <span class="text-text-subtle font-normal">(optional)</span></label>
+              <label for="delivery-address" class="field-label">Delivery address <span>(optional)</span></label>
               <textarea id="delivery-address" name="delivery_address" rows="4" autocomplete="shipping street-address" placeholder="Name, address, postcode, and any delivery notes."
-                class="glow-input w-full bg-card border border-border rounded-lg px-4 py-3 text-text-primary placeholder-text-subtle focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-shadow resize-y"></textarea>
+                class="field"></textarea>
             </div>
             <div class="mt-5">
-              <label for="production-notes" class="block text-sm font-semibold mb-2">Anything else?</label>
+              <label for="production-notes" class="field-label">Anything else?</label>
               <textarea id="production-notes" name="production_notes" rows="4" placeholder="Leave anything uncertain here and I will pick it up with you."
-                class="glow-input w-full bg-card border border-border rounded-lg px-4 py-3 text-text-primary placeholder-text-subtle focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-shadow resize-y"></textarea>
+                class="field"></textarea>
             </div>
             <label class="mt-5 flex items-start gap-3 text-sm text-text-muted leading-relaxed">
               <input type="checkbox" name="proof_confirmation" value="confirmed" required class="mt-1 h-4 w-4 rounded border-border bg-card text-accent focus:ring-accent">
@@ -296,7 +288,7 @@
             <p class="text-text-muted text-sm leading-relaxed">
               Not ready yet? Send what you have and leave anything uncertain in the notes.
             </p>
-            <button type="submit" class="glow-btn bg-accent hover:bg-accent-hover text-page font-semibold px-8 py-3 rounded-lg">
+            <button type="submit" class="btn">
               Send Production Details
             </button>
           </div>
@@ -305,16 +297,19 @@
     </section>
   </main>
 
-  <footer class="bg-surface border-t border-border py-6">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center text-text-subtle text-sm">
-      &copy; <span id="year"></span> Fusion Creations. All rights reserved.
-      <span class="mx-2">|</span>
-      <a href="/privacy.html" class="hover:text-accent transition-colors">Privacy &amp; cookies</a>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>&copy; <span id="year">2026</span> Fusion Creations, UK</p>
+      <a href="/custom-id-card-holders/">ID card holders</a>
+      <a href="/event-badge-holders/">Event badges</a>
+      <a href="/blog/">Blog</a>
+      <a href="/privacy.html">Privacy &amp; cookies</a>
+      <a href="mailto:contact.fusioncreations@gmail.com">contact.fusioncreations@gmail.com</a>
     </div>
   </footer>
 
+  <script src="../js/nav.js?v=20261226-1" defer></script>
   <script src="../js/consent.js?v=20260529-1" defer></script>
   <script src="../js/lead-form.js?v=20261222-1" defer></script>
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>

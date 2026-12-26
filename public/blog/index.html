@@ -69,45 +69,44 @@
     gtag('js', new Date());
     gtag('config', 'AW-18013443650');
   </script>
+  <link rel="preload" as="font" href="../fonts/schibsted-grotesk.woff2" type="font/woff2" crossorigin>
   <link rel="icon" href="../img/favicon.png" type="image/png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="../css/tailwind.css?v=20260529-3">
-  <link rel="stylesheet" href="../css/styles.css?v=20260529-3">
+  <link rel="stylesheet" href="../css/tailwind.css?v=20261226-1">
+  <link rel="stylesheet" href="../css/styles.css?v=20261226-1">
 </head>
 <body class="bg-page text-text-primary font-sans">
 
-  <!-- Navigation -->
-  <header class="fixed top-0 left-0 w-full z-50 bg-surface/80 backdrop-blur-lg nav-scrolled">
-    <nav class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
-      <a href="/" class="text-xl font-bold tracking-tight">
-        <span class="text-accent">Fusion</span> Creations
-      </a>
-      <ul class="hidden md:flex items-center gap-6 text-sm font-semibold">
-        <li><a href="/" class="text-text-muted hover:text-accent transition-colors">Home</a></li>
-        <li><a href="/custom-id-card-holders/" class="text-text-muted hover:text-accent transition-colors">ID Card Holders</a></li>
-        <li><a href="/#portfolio" class="text-text-muted hover:text-accent transition-colors">Portfolio</a></li>
-        <li><a href="/#designer" class="text-text-muted hover:text-accent transition-colors">Design Yours</a></li>
-        <li><a href="/#about" class="text-text-muted hover:text-accent transition-colors">About</a></li>
-        <li><a href="/blog/" class="text-accent font-semibold">Blog</a></li>
-        <li><a href="/#contact" class="text-text-muted hover:text-accent transition-colors">Contact</a></li>
-      </ul>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="wrap site-header__row" aria-label="Main">
+      <a class="site-header__name" href="/">Fusion Creations</a>
+      <div class="site-header__links">
+        <a href="/custom-id-card-holders/">ID card holders</a>
+        <a href="/event-badge-holders/">Event badges</a>
+        <a href="/#designer">Design yours</a>
+        <a href="/blog/" aria-current="page">Blog</a>
+      </div>
+      <a class="btn btn--small" href="/#contact" data-track-cta="quote" data-track-location="header">Get a free mock-up</a>
+      <button id="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu"><svg class="menu-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg><svg class="menu-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </nav>
+    <div id="mobile-menu" hidden>
+      <a href="/custom-id-card-holders/">ID card holders</a>
+      <a href="/event-badge-holders/">Event badges</a>
+      <a href="/#designer">Design yours</a>
+      <a href="/blog/" aria-current="page">Blog</a>
+    </div>
   </header>
 
-  <main class="pt-32 pb-24">
+  <main id="main" class="pt-32 pb-24">
     <div class="max-w-4xl mx-auto px-4 sm:px-6">
       <div class="text-center mb-16">
-        <p class="text-accent font-semibold tracking-[0.2em] uppercase text-sm mb-4">Insights &amp; Case Studies</p>
         <h1 class="text-3xl sm:text-4xl font-bold mb-4 tracking-tight">Blog</h1>
-        <p class="text-text-muted text-lg max-w-2xl mx-auto">Case studies, guides, and thoughts on <a href="/custom-id-card-holders/" class="text-accent hover:text-accent-hover">custom ID card holders</a> and 3D printed badge holders.</p>
+        <p class="text-text-muted text-lg max-w-2xl mx-auto">Case studies, guides, and thoughts on <a href="/custom-id-card-holders/" class="text-link">custom ID card holders</a> and 3D printed badge holders.</p>
       </div>
 
       <!-- Blog posts -->
       <div class="space-y-8">
-        <a href="/blog/event-badge-holder-checklist" class="block bg-card border border-border rounded-xl p-6 hover:border-accent/50 transition-colors">
+        <a href="/blog/event-badge-holder-checklist" class="block panel">
           <div class="flex flex-col sm:flex-row gap-6">
             <img src="../img/clearscore-proof.jpg" alt="Event badge holders arranged for handout" class="w-full sm:w-48 h-48 object-cover rounded-lg bg-surface" width="800" height="825" loading="lazy" decoding="async">
             <div>
@@ -117,7 +116,7 @@
             </div>
           </div>
         </a>
-        <a href="/blog/clearscore-820-custom-badge-holders" class="block bg-card border border-border rounded-xl p-6 hover:border-accent/50 transition-colors">
+        <a href="/blog/clearscore-820-custom-badge-holders" class="block panel">
           <div class="flex flex-col sm:flex-row gap-6">
             <img src="../img/holder-rotation-cs/frame_072.webp" alt="ClearScore custom badge holder" class="w-full sm:w-48 h-48 object-contain rounded-lg bg-surface" loading="lazy">
             <div>
@@ -127,7 +126,7 @@
             </div>
           </div>
         </a>
-        <a href="/blog/amex-custom-badge-holders" class="block bg-card border border-border rounded-xl p-6 hover:border-accent/50 transition-colors">
+        <a href="/blog/amex-custom-badge-holders" class="block panel">
           <div class="flex flex-col sm:flex-row gap-6">
             <img src="../img/holder-rotation-amex/frame_072.webp" alt="American Express custom badge holder" class="w-full sm:w-48 h-48 object-contain rounded-lg bg-surface" loading="lazy">
             <div>
@@ -141,18 +140,18 @@
     </div>
   </main>
 
-  <!-- Footer -->
-  <footer class="bg-surface border-t border-border py-6">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center text-text-subtle text-sm">
-      &copy; <span id="year"></span> Fusion Creations. All rights reserved.
-      <span class="mx-2">|</span>
-      <a href="/custom-id-card-holders/" class="hover:text-accent transition-colors">Custom ID card holders</a>
-      <span class="mx-2">|</span>
-      <a href="/privacy.html" class="hover:text-accent transition-colors">Privacy &amp; cookies</a>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>&copy; <span id="year">2026</span> Fusion Creations, UK</p>
+      <a href="/custom-id-card-holders/">ID card holders</a>
+      <a href="/event-badge-holders/">Event badges</a>
+      <a href="/blog/">Blog</a>
+      <a href="/privacy.html">Privacy &amp; cookies</a>
+      <a href="mailto:contact.fusioncreations@gmail.com">contact.fusioncreations@gmail.com</a>
     </div>
   </footer>
 
+  <script src="../js/nav.js?v=20261226-1" defer></script>
   <script src="../js/consent.js?v=20260529-1" defer></script>
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>

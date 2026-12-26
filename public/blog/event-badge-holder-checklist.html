@@ -94,37 +94,38 @@
     "dateModified": "2026-06-03"
   }
   </script>
+  <link rel="preload" as="font" href="../fonts/schibsted-grotesk.woff2" type="font/woff2" crossorigin>
   <link rel="icon" href="../img/favicon.png" type="image/png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="../css/tailwind.css?v=20260529-3">
-  <link rel="stylesheet" href="../css/styles.css?v=20260529-3">
+  <link rel="stylesheet" href="../css/tailwind.css?v=20261226-1">
+  <link rel="stylesheet" href="../css/styles.css?v=20261226-1">
 </head>
 <body class="bg-page text-text-primary font-sans">
 
-  <header class="fixed top-0 left-0 w-full z-50 bg-surface/80 backdrop-blur-lg nav-scrolled">
-    <nav class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
-      <a href="/" class="text-xl font-bold tracking-tight">
-        <span class="text-accent">Fusion</span> Creations
-      </a>
-      <ul class="hidden md:flex items-center gap-6 text-sm font-semibold">
-        <li><a href="/" class="text-text-muted hover:text-accent transition-colors">Home</a></li>
-        <li><a href="/custom-id-card-holders/" class="text-text-muted hover:text-accent transition-colors">ID Card Holders</a></li>
-        <li><a href="/event-badge-holders/" class="text-text-muted hover:text-accent transition-colors">Event Badges</a></li>
-        <li><a href="/#designer" class="text-text-muted hover:text-accent transition-colors">Design Yours</a></li>
-        <li><a href="/#about" class="text-text-muted hover:text-accent transition-colors">About</a></li>
-        <li><a href="/blog/" class="text-accent font-semibold">Blog</a></li>
-        <li><a href="/custom-id-card-holders/#quote" class="text-text-muted hover:text-accent transition-colors">Quote</a></li>
-      </ul>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="wrap site-header__row" aria-label="Main">
+      <a class="site-header__name" href="/">Fusion Creations</a>
+      <div class="site-header__links">
+        <a href="/custom-id-card-holders/">ID card holders</a>
+        <a href="/event-badge-holders/">Event badges</a>
+        <a href="/#designer">Design yours</a>
+        <a href="/blog/" aria-current="page">Blog</a>
+      </div>
+      <a class="btn btn--small" href="/#contact" data-track-cta="quote" data-track-location="header">Get a free mock-up</a>
+      <button id="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu"><svg class="menu-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg><svg class="menu-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </nav>
+    <div id="mobile-menu" hidden>
+      <a href="/custom-id-card-holders/">ID card holders</a>
+      <a href="/event-badge-holders/">Event badges</a>
+      <a href="/#designer">Design yours</a>
+      <a href="/blog/" aria-current="page">Blog</a>
+    </div>
   </header>
 
-  <main class="pt-32 pb-24">
+  <main id="main" class="pt-32 pb-24">
     <article class="max-w-3xl mx-auto px-4 sm:px-6">
       <div class="mb-12">
-        <a href="/blog/" class="text-accent text-sm hover:text-accent-hover transition-colors mb-4 inline-block"><i class="fa-solid fa-arrow-left mr-1"></i> Back to Blog</a>
+        <a href="/blog/" class="text-link">Back to Blog</a>
         <p class="text-text-subtle text-sm mb-2">Guide</p>
         <h1 class="text-3xl sm:text-4xl font-bold mb-4 tracking-tight leading-tight">Event Badge Holder Checklist: What to Prepare Before Ordering</h1>
         <p class="text-text-subtle text-sm">By Rhys, Fusion Creations &middot; June 2026</p>
@@ -193,36 +194,37 @@
         </ul>
 
         <h2 class="text-2xl font-bold text-text-primary mt-12 mb-4">Quick version to send with an enquiry</h2>
-        <div class="bg-card border border-border rounded-xl p-6">
+        <div class="panel">
           <p class="text-text-primary font-semibold mb-3">Copy this into your first message:</p>
           <p class="text-text-muted">We need roughly [quantity] custom badge holders for [event date]. The holders need [logo only / individual names / names and roles]. Our colours are [colours]. We can send logo files in [format]. Delivery would be to [postcode]. We would also like to discuss [paid sample / full quote / design preview].</p>
         </div>
 
-        <p>Once you have those basics, send the details through the <a href="/custom-id-card-holders/#quote" class="text-accent hover:text-accent-hover">quote form</a>. You can also download the <a href="/downloads/custom-badge-holder-spec-sheet.pdf" class="text-accent hover:text-accent-hover">one-page spec sheet</a> if you want something to share internally.</p>
+        <p>Once you have those basics, send the details through the <a href="/custom-id-card-holders/#quote" class="text-link">quote form</a>. You can also download the <a href="/downloads/custom-badge-holder-spec-sheet.pdf" class="text-link">one-page spec sheet</a> if you want something to share internally.</p>
       </div>
 
       <div class="mt-16 bg-card border border-border rounded-xl p-8 text-center">
         <h3 class="text-xl font-bold mb-4">Planning event badge holders?</h3>
         <p class="text-text-muted mb-6">Send the rough quantity, deadline, logo, and whether you need individual names. I will reply with the best next step.</p>
         <div class="flex flex-col sm:flex-row gap-4 justify-center">
-          <a href="/custom-id-card-holders/#quote" class="inline-block bg-accent hover:bg-accent-hover text-page font-semibold px-8 py-3 rounded-lg transition-colors">Request a Quote</a>
-          <a href="/downloads/custom-badge-holder-spec-sheet.pdf" class="inline-block border-2 border-accent text-accent hover:bg-accent hover:text-page font-semibold px-8 py-3 rounded-lg transition-colors">Download Spec Sheet</a>
+          <a href="/custom-id-card-holders/#quote" class="btn">Request a Quote</a>
+          <a href="/downloads/custom-badge-holder-spec-sheet.pdf" class="btn btn--line">Download Spec Sheet</a>
         </div>
       </div>
     </article>
   </main>
 
-  <footer class="bg-surface border-t border-border py-6">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center text-text-subtle text-sm">
-      &copy; <span id="year"></span> Fusion Creations. All rights reserved.
-      <span class="mx-2">|</span>
-      <a href="/custom-id-card-holders/" class="hover:text-accent transition-colors">Custom ID card holders</a>
-      <span class="mx-2">|</span>
-      <a href="/privacy.html" class="hover:text-accent transition-colors">Privacy &amp; cookies</a>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>&copy; <span id="year">2026</span> Fusion Creations, UK</p>
+      <a href="/custom-id-card-holders/">ID card holders</a>
+      <a href="/event-badge-holders/">Event badges</a>
+      <a href="/blog/">Blog</a>
+      <a href="/privacy.html">Privacy &amp; cookies</a>
+      <a href="mailto:contact.fusioncreations@gmail.com">contact.fusioncreations@gmail.com</a>
     </div>
   </footer>
 
+  <script src="../js/nav.js?v=20261226-1" defer></script>
   <script src="../js/consent.js?v=20260529-1" defer></script>
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>

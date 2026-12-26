@@ -83,6 +83,7 @@
     gtag('config', 'AW-18013443650');
   </script>
 
+  <link rel="preload" as="font" href="fonts/schibsted-grotesk.woff2" type="font/woff2" crossorigin>
   <link rel="icon" href="img/favicon.png" type="image/png">
   <link rel="preload" as="image" href="img/hero-image.webp" type="image/webp">
 
@@ -184,55 +185,33 @@
     }
   }
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"></noscript>
-  <link rel="stylesheet" href="css/tailwind.css?v=20260529-3">
-  <link rel="stylesheet" href="css/styles.css?v=20261222-1">
+  <link rel="stylesheet" href="css/tailwind.css?v=20261226-1">
+  <link rel="stylesheet" href="css/styles.css?v=20261226-1">
 </head>
 <body class="bg-page text-text-primary font-sans">
 
-  <!-- Scroll progress bar -->
-  <div id="scroll-progress"></div>
-
-  <!-- Navigation -->
-  <header id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-surface/80 backdrop-blur-lg">
-    <nav class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
-      <a href="#home" class="text-xl font-bold tracking-tight">
-        <span class="text-accent">Fusion</span> Creations
-      </a>
-      <!-- Desktop nav -->
-      <ul class="hidden md:flex items-center gap-6 text-sm font-semibold">
-        <li><a href="#home" class="nav-link text-text-muted hover:text-accent transition-colors active">Home</a></li>
-        <li><a href="/custom-id-card-holders/" class="nav-link text-text-muted hover:text-accent transition-colors">ID Card Holders</a></li>
-        <li><a href="#portfolio" class="nav-link text-text-muted hover:text-accent transition-colors">Portfolio</a></li>
-        <li><a href="#designer" class="nav-link text-text-muted hover:text-accent transition-colors">Design Yours</a></li>
-        <li><a href="#about" class="nav-link text-text-muted hover:text-accent transition-colors">About</a></li>
-        <li><a href="/blog/" class="nav-link text-text-muted hover:text-accent transition-colors">Blog</a></li>
-        <li><a href="#contact" class="nav-link text-text-muted hover:text-accent transition-colors">Contact</a></li>
-      </ul>
-      <!-- Mobile hamburger -->
-      <button id="menu-toggle" class="md:hidden text-text-primary focus:outline-none" aria-label="Toggle navigation menu" aria-expanded="false">
-        <i class="fa-solid fa-bars text-xl"></i>
-      </button>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header site-header--photo">
+    <nav class="wrap site-header__row" aria-label="Main">
+      <a class="site-header__name" href="/">Fusion Creations</a>
+      <div class="site-header__links">
+        <a href="/custom-id-card-holders/">ID card holders</a>
+        <a href="/event-badge-holders/">Event badges</a>
+        <a href="#designer">Design yours</a>
+        <a href="/blog/">Blog</a>
+      </div>
+      <a class="btn btn--small" href="#contact" data-track-cta="quote" data-track-location="header">Get a free mock-up</a>
+      <button id="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu"><svg class="menu-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg><svg class="menu-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </nav>
-    <!-- Mobile menu -->
-    <div id="mobile-menu" class="hidden md:hidden bg-surface/95 backdrop-blur-lg border-t border-border">
-      <ul class="flex flex-col items-center gap-4 py-6 text-sm font-semibold">
-        <li><a href="#home" class="mobile-nav-link text-text-muted hover:text-accent transition-colors">Home</a></li>
-        <li><a href="/custom-id-card-holders/" class="mobile-nav-link text-text-muted hover:text-accent transition-colors">ID Card Holders</a></li>
-        <li><a href="#portfolio" class="mobile-nav-link text-text-muted hover:text-accent transition-colors">Portfolio</a></li>
-        <li><a href="#designer" class="mobile-nav-link text-text-muted hover:text-accent transition-colors">Design Yours</a></li>
-        <li><a href="#about" class="mobile-nav-link text-text-muted hover:text-accent transition-colors">About</a></li>
-        <li><a href="/blog/" class="mobile-nav-link text-text-muted hover:text-accent transition-colors">Blog</a></li>
-        <li><a href="#contact" class="mobile-nav-link text-text-muted hover:text-accent transition-colors">Contact</a></li>
-      </ul>
+    <div id="mobile-menu" hidden>
+      <a href="/custom-id-card-holders/">ID card holders</a>
+      <a href="/event-badge-holders/">Event badges</a>
+      <a href="#designer">Design yours</a>
+      <a href="/blog/">Blog</a>
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <!-- Hero -->
     <section id="home" class="relative min-h-[88vh] flex items-center overflow-hidden">
       <!-- Background image with parallax -->
@@ -662,14 +641,14 @@
     </section>
   </main>
 
-  <!-- Footer -->
-  <footer class="bg-surface border-t border-border py-6">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center text-text-subtle text-sm">
-      &copy; <span id="year"></span> Fusion Creations. All rights reserved.
-      <span class="mx-2">|</span>
-      <a href="/custom-id-card-holders/" class="hover:text-accent transition-colors">Custom ID card holders</a>
-      <span class="mx-2">|</span>
-      <a href="/privacy.html" class="hover:text-accent transition-colors">Privacy &amp; cookies</a>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>&copy; <span id="year">2026</span> Fusion Creations, UK</p>
+      <a href="/custom-id-card-holders/">ID card holders</a>
+      <a href="/event-badge-holders/">Event badges</a>
+      <a href="/blog/">Blog</a>
+      <a href="/privacy.html">Privacy &amp; cookies</a>
+      <a href="mailto:contact.fusioncreations@gmail.com">contact.fusioncreations@gmail.com</a>
     </div>
   </footer>
 
@@ -682,6 +661,7 @@
   </div>
 
   <script src="js/turntable.js?v=20261222-1" defer></script>
+  <script src="js/nav.js?v=20261226-1" defer></script>
   <script src="js/consent.js?v=20260529-1" defer></script>
   <script src="js/lead-form.js?v=20261222-1" defer></script>
   <script src="js/page-insights.js?v=20261222-1" defer></script>

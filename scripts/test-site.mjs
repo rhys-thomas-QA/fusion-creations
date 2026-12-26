@@ -447,6 +447,25 @@ function testPerformanceImageVariants() {
   }
 }
 
+function testPhotos() {
+  const limits = {
+    'desk-clearscore-1000.webp': 170_000, 'desk-amex-1000.webp': 210_000, 'desk-drivescore-1000.webp': 210_000,
+    'desk-clearscore-1700.webp': 420_000, 'desk-amex-1700.webp': 600_000, 'desk-drivescore-1700.webp': 420_000,
+    'close-clearscore.webp': 200_000, 'close-amex.webp': 200_000, 'close-drivescore.webp': 200_000,
+    'lineup-2200.webp': 420_000, 'lineup-1100.webp': 150_000, 'order-820.webp': 260_000, 'rhys.webp': 60_000,
+  };
+  for (const [name, maxBytes] of Object.entries(limits)) {
+    const filePath = path.join(publicDir, 'img', name);
+    if (!fs.existsSync(filePath)) {
+      fail(`public/img/${name}: missing`);
+      continue;
+    }
+    const data = fs.readFileSync(filePath);
+    if (data.length > maxBytes) fail(`public/img/${name}: expected under ${maxBytes} bytes, got ${data.length}`);
+    if (data.includes('EXIF') || data.includes('Exif')) fail(`public/img/${name}: still holds camera data`);
+  }
+}
+
 function testCopyGuardrails() {
   const filesToScan = [
     ...htmlFiles,
@@ -478,6 +497,7 @@ const tests = [
   ['Lead forms', testForms],
   ['Critical content and CTAs', testCriticalContentAndCtas],
   ['Performance image variants', testPerformanceImageVariants],
+  ['Photos', testPhotos],
   ['Copy guardrails', testCopyGuardrails],
 ];
 
