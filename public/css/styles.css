@@ -102,7 +102,7 @@ h1, h2 { letter-spacing: -0.03em; }
 
 .site-header__links a { padding-block: 12px; }
 .site-header [aria-current="page"] { text-decoration: underline !important; text-decoration-thickness: 2px !important; text-underline-offset: 6px; }
-.site-header .btn { margin-left: auto; }
+.site-header .btn { margin-left: auto; white-space: pre; }
 
 #menu-toggle {
   display: grid;
@@ -148,6 +148,7 @@ h1, h2 { letter-spacing: -0.03em; }
 @media (max-width: 420px) {
   .site-header__row { gap: 12px; }
   .site-header .btn { padding-inline: 14px; }
+  .wide-only { display: none; }
 }
 
 /* Buttons and links */
@@ -456,3 +457,5 @@ input[type="range"] { height: 32px; cursor: pointer; }
   .photo-top__photo img, .photo-top__photo img.is-on { transition-duration: 160ms; }
   .btn, .btn:active, .cookie-consent button, .cookie-consent button:active { transform: none; transition: none; }
 }
+
+[hidden] { display: none !important; }

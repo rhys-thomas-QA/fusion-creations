@@ -85,7 +85,7 @@
 
   <link rel="preload" as="font" href="fonts/schibsted-grotesk.woff2" type="font/woff2" crossorigin>
   <link rel="icon" href="img/favicon.png" type="image/png">
-  <link rel="preload" as="image" href="img/hero-image.webp" type="image/webp">
+  <link rel="preload" as="image" href="img/desk-clearscore-1700.webp" imagesrcset="img/desk-clearscore-1000.webp 1000w, img/desk-clearscore-1700.webp 1700w" imagesizes="(max-width: 899px) 333px, 82vw" type="image/webp" fetchpriority="high">
 
   <!-- Structured Data -->
   <script type="application/ld+json">
@@ -200,7 +200,7 @@
         <a href="#designer">Design yours</a>
         <a href="/blog/">Blog</a>
       </div>
-      <a class="btn btn--small" href="#contact" data-track-cta="quote" data-track-location="header">Get a free mock-up</a>
+      <a class="btn btn--small" href="#contact" data-track-cta="quote" data-track-location="header">Get a <span class="wide-only">free&nbsp;</span>mock-up</a>
       <button id="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu"><svg class="menu-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg><svg class="menu-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </nav>
     <div id="mobile-menu" hidden>
@@ -212,431 +212,289 @@
   </header>
 
   <main id="main">
-    <!-- Hero -->
-    <section id="home" class="relative min-h-[88vh] flex items-center overflow-hidden">
-      <!-- Background image with parallax -->
-      <div id="hero-bg" class="parallax-bg absolute inset-0">
-        <picture>
-          <source srcset="img/hero-image.webp" type="image/webp">
-          <img src="img/hero-image-fallback.jpg" alt="Custom 3D printed ID card holders showcase" class="w-full h-full object-cover" width="1600" height="744" fetchpriority="high" decoding="async">
-        </picture>
-        <!-- Gradient overlay: stronger on left for text readability -->
-        <div class="absolute inset-0 bg-gradient-to-r from-page via-page/80 to-page/40 md:from-page md:via-page/70 md:to-transparent"></div>
+    <!-- Desk photo. Phones are given a fixed size so they fetch the smaller file. -->
+    <section id="home" class="photo-top">
+      <div id="desk-photos" class="photo-top__photo">
+        <img data-client="clearscore" class="is-on" src="img/desk-clearscore-1700.webp" srcset="img/desk-clearscore-1000.webp 1000w, img/desk-clearscore-1700.webp 1700w" fetchpriority="high" sizes="(max-width: 899px) 333px, 82vw" width="1700" height="2550" alt="Orange ClearScore holder with raised wavy ridges, on a dark desk under a lamp">
+        <img data-client="amex" aria-hidden="true" data-srcset="img/desk-amex-1000.webp 1000w, img/desk-amex-1700.webp 1700w" sizes="(max-width: 899px) 333px, 82vw" width="1700" height="2550" alt="Navy American Express holder with a carved wave pattern, on a dark desk under a lamp">
+        <img data-client="drivescore" aria-hidden="true" data-srcset="img/desk-drivescore-1000.webp 1000w, img/desk-drivescore-1700.webp 1700w" sizes="(max-width: 899px) 333px, 82vw" width="1700" height="2550" alt="Purple DriveScore holder with a faceted surface and white logo, on a dark desk under a lamp">
       </div>
-      <!-- Content -->
-      <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-32 text-center md:text-left">
-        <p class="text-accent font-semibold tracking-[0.2em] uppercase text-sm mb-6 fade-in-up" style="transition-delay: 0ms;">Custom ID Card Holders UK</p>
-        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.1] tracking-tight mb-8 gradient-heading fade-in-up" style="transition-delay: 120ms;">
-          Branded ID card holders for teams, events, and offices
-        </h1>
-        <p class="text-text-muted text-lg sm:text-xl max-w-2xl mb-10 mx-auto md:mx-0 leading-relaxed fade-in-up" style="transition-delay: 240ms;">
-          UK-made <a href="/custom-id-card-holders/" class="text-accent hover:text-accent-hover">custom 3D printed ID card holders</a> and badge holders built around your logo, colours, team names, and event deadline.
-        </p>
-        <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start fade-in-up" style="transition-delay: 360ms;">
-          <a href="#contact" class="glow-btn inline-block bg-accent hover:bg-accent-hover text-page font-semibold px-8 py-3 rounded-lg text-center">
-            Request a Quote
-          </a>
-          <a href="#portfolio" class="glow-btn-outline inline-block border-2 border-accent text-accent hover:bg-accent hover:text-page font-semibold px-8 py-3 rounded-lg text-center">
-            See Examples
-          </a>
+      <div class="wrap photo-top__inner">
+        <div class="photo-top__copy">
+          <h1>ID card holders your team will want to wear</h1>
+          <p>Printed to order in the UK with your colours, your logo and everyone's name. From 20 holders.</p>
+          <div class="actions">
+            <a class="btn btn--light" href="#contact" data-track-cta="quote" data-track-location="desk_photo">Get a free mock-up</a>
+            <a class="text-link text-link--tall" href="#pricing">See prices</a>
+          </div>
         </div>
-        <div class="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-2xl mx-auto md:mx-0 text-left fade-in-up" style="transition-delay: 480ms;">
-          <div class="border-t border-border pt-4">
-            <p class="text-2xl font-bold text-text-primary">820</p>
-            <p class="text-text-subtle text-sm">ClearScore holders delivered</p>
-          </div>
-          <div class="border-t border-border pt-4">
-            <p class="text-2xl font-bold text-text-primary">150+</p>
-            <p class="text-text-subtle text-sm">American Express holders</p>
-          </div>
-          <div class="border-t border-border pt-4">
-            <p class="text-2xl font-bold text-text-primary">1-6 weeks</p>
-            <p class="text-text-subtle text-sm">Typical UK turnaround</p>
-          </div>
+        <div id="client-picker" class="client-picker" role="group" aria-label="Choose a holder to look at">
+          <button type="button" data-client="clearscore" aria-pressed="true"><b>ClearScore</b><span>820 holders in 6 weeks</span></button>
+          <button type="button" data-client="amex" aria-pressed="false"><b>American Express</b><span>150+ holders for internal events</span></button>
+          <button type="button" data-client="drivescore" aria-pressed="false"><b>DriveScore</b><span>Made for new starters</span></button>
         </div>
       </div>
     </section>
 
-    <!-- Divider -->
-    <div class="section-divider"></div>
-
-    <!-- Portfolio -->
-    <section id="portfolio" class="bg-surface relative portfolio-section">
-      <!-- Header - scrolls away naturally -->
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-24 sm:pt-32 pb-8 relative z-10 bg-surface">
-        <div class="text-center fade-in-up">
-          <p class="text-accent font-semibold tracking-[0.2em] uppercase text-sm mb-4">Proof</p>
-          <h2 class="text-3xl sm:text-4xl font-bold mb-4 tracking-tight">Custom ID card holder projects</h2>
-          <p class="text-text-muted text-lg max-w-2xl mx-auto">See branded badge holders produced for teams at American Express, ClearScore, and DriveScore.</p>
-        </div>
+    <!-- Close-ups -->
+    <section id="portfolio" class="closeups">
+      <div class="wrap">
+        <h2 class="text-3xl sm:text-5xl font-bold">The texture is part of the print</h2>
       </div>
-
-      <!-- 3D Turntables - stick while section scrolls -->
-      <div id="turntable" class="turntable fade-in-up">
-        <div class="turntable-row">
-          <div class="turntable-item">
-            <img class="turntable-img" data-folder="holder-rotation-amex" src="img/holder-rotation-amex/frame_073.webp" alt="American Express custom ID card holder" draggable="false" width="800" height="800" loading="lazy">
-            <p class="turntable-label"><strong>American Express</strong><br>150 delivered for internal event</p>
-          </div>
-          <div class="turntable-item">
-            <img class="turntable-img" data-folder="holder-rotation-cs" src="img/holder-rotation-cs/frame_073.webp" alt="ClearScore custom ID card holder" draggable="false" width="800" height="800" loading="lazy">
-            <p class="turntable-label"><strong>ClearScore</strong><br>820 delivered in 6 weeks</p>
-          </div>
-          <div class="turntable-item">
-            <img class="turntable-img" data-folder="holder-rotation-ds" src="img/holder-rotation-ds/frame_073.webp" alt="DriveScore custom ID card holder" draggable="false" width="800" height="800" loading="lazy">
-            <p class="turntable-label"><strong>DriveScore</strong><br>Ad hoc holder produced for new starters</p>
-          </div>
-        </div>
+      <div class="closeups__row">
+        <figure>
+          <img src="img/close-clearscore.webp" width="900" height="900" alt="Close-up of raised orange ridges around a white printed logo" loading="lazy" decoding="async">
+          <figcaption>Raised ridges</figcaption>
+        </figure>
+        <figure>
+          <img src="img/close-amex.webp" width="900" height="900" alt="Close-up of a pattern carved into navy plastic" loading="lazy" decoding="async">
+          <figcaption>Carved pattern</figcaption>
+        </figure>
+        <figure>
+          <img src="img/close-drivescore.webp" width="900" height="900" alt="Close-up of faceted purple plastic around a white logo" loading="lazy" decoding="async">
+          <figcaption>Faceted surface</figcaption>
+        </figure>
       </div>
     </section>
 
-    <!-- Divider -->
-    <div class="section-divider"></div>
+    <!-- Prices -->
+    <section id="pricing" class="py-20 sm:py-28" data-track-view="pricing">
+      <div class="wrap grid lg:grid-cols-[1.6fr_1fr] gap-12 lg:gap-20 items-center">
+        <img src="img/lineup-1100.webp" srcset="img/lineup-1100.webp 1100w, img/lineup-2200.webp 2200w" sizes="(max-width: 1023px) 92vw, 760px" width="2200" height="1008" alt="Five printed holders in yellow, stone, white, orange and dark grey, each with a different logo" class="w-full h-auto" loading="lazy" decoding="async">
+        <div>
+          <h2 class="text-3xl sm:text-4xl font-bold mb-6">Prices</h2>
+          <dl>
+            <div class="panel pb-5">
+              <dt>With your logo</dt>
+              <dd class="text-3xl font-bold tracking-tight">from £5.50 each</dd>
+            </div>
+            <div class="panel pb-5">
+              <dt>With names as well</dt>
+              <dd class="text-3xl font-bold tracking-tight">from £6 each</dd>
+            </div>
+            <div class="panel">
+              <dt>One sample first</dt>
+              <dd class="text-3xl font-bold tracking-tight">£5 <span class="block text-base font-normal tracking-normal text-text-muted">plus postage, taken off your full order</span></dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
 
     <!-- Designer -->
-    <section id="designer" class="bg-page py-24 sm:py-32">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <div class="text-center mb-16 fade-in-up">
-          <p class="text-accent font-semibold tracking-[0.2em] uppercase text-sm mb-4">Design Your Holder</p>
-          <h2 class="text-3xl sm:text-4xl font-bold mb-4 tracking-tight">Preview your custom ID card holder</h2>
-          <p class="text-text-muted text-lg max-w-2xl mx-auto">Upload a logo, adjust colours, and test the text before requesting a quote.</p>
+    <section id="designer" class="bg-surface py-20 sm:py-28">
+      <div class="wrap grid grid-cols-1 lg:grid-cols-2 gap-x-20 gap-y-8 items-start">
+        <div>
+          <h2 class="text-3xl sm:text-4xl font-bold mb-4">Try it with your own logo</h2>
+          <p class="text-text-muted text-lg max-w-xl">Upload a logo, change the colours and type a name before you ask for a quote.</p>
         </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
-          <!-- Controls -->
-          <div class="space-y-6 fade-in-up order-2 lg:order-1" style="transition-delay: 0ms;">
-            <!-- Colour picker -->
+        <div class="lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:sticky lg:top-24">
+          <div id="three-container" role="img" aria-label="3D preview of your ID card holder"></div>
+          <p id="designer-hint" class="text-text-muted text-center mt-2">Drag to turn it round</p>
+          <p id="designer-fallback" class="panel" role="status" hidden>The 3D preview isn't available on this device. You can still send your design below.</p>
+        </div>
+        <div class="space-y-6">
+          <div class="flex flex-wrap gap-x-12 gap-y-6">
             <div>
-              <label for="holder-colour" class="block text-sm font-semibold mb-2">Holder Colour</label>
+              <label for="holder-colour" class="field-label">Holder colour</label>
               <div class="flex items-center gap-3">
-                <input type="color" id="holder-colour" value="#bdb8ae"
-                  class="colour-picker w-12 h-12 rounded-lg border border-border cursor-pointer bg-transparent">
-                <span id="colour-hex" class="text-text-muted text-sm font-mono">#BDB8AE</span>
+                <input type="color" id="holder-colour" value="#e8502a" autocomplete="off" class="colour-picker">
+                <span id="colour-hex" class="text-text-muted">#E8502A</span>
               </div>
             </div>
-
-            <!-- Detail colour picker (text + logo) -->
             <div>
-              <label for="detail-colour" class="block text-sm font-semibold mb-2">Text &amp; Logo Colour</label>
+              <label for="detail-colour" class="field-label">Text and logo colour</label>
               <div class="flex items-center gap-3">
-                <input type="color" id="detail-colour" value="#2a2a2a"
-                  class="colour-picker w-12 h-12 rounded-lg border border-border cursor-pointer bg-transparent">
-                <span id="detail-colour-hex" class="text-text-muted text-sm font-mono">#2A2A2A</span>
+                <input type="color" id="detail-colour" value="#ffffff" autocomplete="off" class="colour-picker">
+                <span id="detail-colour-hex" class="text-text-muted">#FFFFFF</span>
               </div>
-            </div>
-
-            <!-- Logo upload -->
-            <div>
-              <label class="block text-sm font-semibold mb-2">Company Logo</label>
-              <div id="logo-dropzone" class="logo-dropzone flex flex-col items-center justify-center gap-2 p-6 rounded-lg border-2 border-dashed border-border bg-card hover:border-accent/50 transition-colors cursor-pointer">
-                <i class="fa-solid fa-cloud-arrow-up text-2xl text-text-subtle"></i>
-                <span id="logo-info" class="text-text-muted text-sm">Click or drag to upload</span>
-                <button id="logo-remove" type="button" class="hidden text-xs text-red-400 hover:text-red-300 mt-1" aria-label="Remove logo">
-                  <i class="fa-solid fa-xmark"></i> Remove
-                </button>
-                <input type="file" id="logo-upload" accept="image/*" class="hidden">
-              </div>
-            </div>
-
-            <!-- Remove white background toggle -->
-            <div>
-              <label class="flex items-center gap-3 cursor-pointer">
-                <input type="checkbox" id="remove-white-bg" checked
-                  class="accent-accent w-4 h-4 rounded">
-                <span class="text-sm text-text-muted">Remove white background from logo</span>
-              </label>
-            </div>
-
-            <!-- Text line 1 -->
-            <div>
-              <label for="primary-text" class="block text-sm font-semibold mb-2">Text Line 1</label>
-              <input type="text" id="primary-text" placeholder="JANE" maxlength="20" value="JANE"
-                class="glow-input w-full bg-card border border-border rounded-lg px-4 py-3 text-text-primary placeholder-text-subtle focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-shadow">
-            </div>
-
-            <!-- Text line 2 -->
-            <div>
-              <label for="secondary-text" class="block text-sm font-semibold mb-2">Text Line 2</label>
-              <input type="text" id="secondary-text" placeholder="DOE" maxlength="20" value="DOE"
-                class="glow-input w-full bg-card border border-border rounded-lg px-4 py-3 text-text-primary placeholder-text-subtle focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-shadow">
-            </div>
-
-            <!-- Logo size slider -->
-            <div>
-              <label for="logo-scale" class="block text-sm font-semibold mb-2">Logo Size <span id="logo-scale-value" class="text-text-muted font-normal">100%</span></label>
-              <input type="range" id="logo-scale" min="0.3" max="2" step="0.05" value="1"
-                class="w-full accent-accent cursor-pointer">
-            </div>
-
-            <!-- Font size slider -->
-            <div>
-              <label for="font-scale" class="block text-sm font-semibold mb-2">Text Size <span id="font-scale-value" class="text-text-muted font-normal">100%</span></label>
-              <input type="range" id="font-scale" min="0.3" max="2" step="0.05" value="1"
-                class="w-full accent-accent cursor-pointer">
-            </div>
-
-            <!-- Action buttons -->
-            <div class="flex flex-col sm:flex-row gap-3 pt-2">
-              <button id="download-preview"
-                class="glow-btn bg-accent hover:bg-accent-hover text-page font-semibold px-6 py-3 rounded-lg text-sm">
-                <i class="fa-solid fa-download mr-2"></i>Download Preview
-              </button>
-              <a href="#contact" id="get-quote"
-                class="glow-btn-outline inline-block border-2 border-accent text-accent hover:bg-accent hover:text-page font-semibold px-6 py-3 rounded-lg text-sm text-center">
-                <i class="fa-solid fa-envelope mr-2"></i>Request a Quote
-              </a>
             </div>
           </div>
-
-          <!-- 3D Preview -->
-          <div class="flex justify-center fade-in-up order-1 lg:order-2" style="transition-delay: 150ms;">
-            <div class="canvas-container bg-card rounded-xl border border-border p-4 inline-block">
-              <div id="three-container" aria-label="Interactive 3D ID card holder preview"></div>
-              <p class="text-text-subtle text-xs text-center mt-2">Click and drag to rotate</p>
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label for="primary-text" class="field-label">First line</label>
+              <input type="text" id="primary-text" placeholder="JANE" maxlength="20" value="JANE" autocomplete="off" class="field">
             </div>
+            <div>
+              <label for="secondary-text" class="field-label">Second line</label>
+              <input type="text" id="secondary-text" placeholder="DOE" maxlength="20" value="DOE" autocomplete="off" class="field">
+            </div>
+          </div>
+          <div>
+            <p class="field-label">Company logo</p>
+            <div id="logo-dropzone" class="logo-dropzone flex flex-col items-center justify-center gap-1 p-5 text-center">
+              <button type="button" class="text-link min-h-[44px] font-semibold">Choose a logo</button>
+              <span id="logo-info" class="text-text-muted" aria-live="polite">or drag one here</span>
+              <button id="logo-remove" type="button" class="hidden text-link min-h-[44px]">Remove logo</button>
+              <input type="file" id="logo-upload" accept="image/*" class="hidden" aria-label="Company logo">
+            </div>
+            <label class="flex items-center gap-3 min-h-[44px] mt-2 cursor-pointer">
+              <input type="checkbox" id="remove-white-bg" checked class="w-5 h-5">
+              <span>Remove the logo's white background</span>
+            </label>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label for="logo-scale" class="field-label">Logo size <span id="logo-scale-value">100%</span></label>
+              <input type="range" id="logo-scale" min="0.3" max="2" step="0.05" value="1" autocomplete="off" class="w-full">
+            </div>
+            <div>
+              <label for="font-scale" class="field-label">Text size <span id="font-scale-value">100%</span></label>
+              <input type="range" id="font-scale" min="0.3" max="2" step="0.05" value="1" autocomplete="off" class="w-full">
+            </div>
+          </div>
+          <div class="actions">
+            <a href="#contact" id="get-quote" class="btn" data-track-cta="quote" data-track-location="designer">Get a quote for this design</a>
+            <button id="download-preview" type="button" class="btn btn--line">Save picture</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Divider -->
-    <div class="section-divider"></div>
+    <!-- A real order -->
+    <section id="testimonials" class="photo-half" data-track-view="proof">
+      <img src="img/order-820.webp" width="770" height="950" alt="A long office desk lined with boxes of orange ClearScore holders on lanyards, in alphabetical order" loading="lazy" decoding="async">
+      <div class="photo-half__copy">
+        <h2 class="text-3xl sm:text-4xl xl:text-5xl font-bold leading-tight">820 holders for one ClearScore event, boxed alphabetically and ready to hand out</h2>
+        <p class="mt-6"><a class="text-link text-link--tall" href="/blog/clearscore-820-custom-badge-holders">How the ClearScore order was made</a></p>
+        <blockquote class="mt-10 max-w-lg">
+          <p class="text-xl leading-relaxed">"They have lasted well and other colleagues often ask where we got them from, a great service."</p>
+          <footer class="mt-4">Internal Events Team, <a class="text-link" href="/blog/amex-custom-badge-holders">American Express</a></footer>
+        </blockquote>
+      </div>
+    </section>
 
     <!-- About -->
-    <section id="about" class="bg-surface py-24 sm:py-32">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <div class="text-center mb-16 fade-in-up">
-          <p class="text-accent font-semibold tracking-[0.2em] uppercase text-sm mb-4">Why This Product</p>
-          <h2 class="text-3xl sm:text-4xl font-bold mb-4 tracking-tight">Why custom ID card holders work</h2>
-        </div>
-        <div class="max-w-3xl mx-auto space-y-6 text-text-muted text-lg leading-relaxed fade-in-up">
-          <p>I'm Rhys, and I run Fusion Creations from the UK. The business now centres on custom ID card holders and branded badge holders for teams that want something more polished than a generic plastic sleeve.</p>
-          <p>Every holder is 3D printed to order using durable PLA and PETG plastics. Colours, logos, text, individual names, team labels, and event details can be built into the holder so the finished badge feels like part of your brand.</p>
-          <p>The 3D printed process suits personalised batches because there are no expensive mould tools. Whether you need 20 <a href="/event-badge-holders/" class="text-accent hover:text-accent-hover">event badge holders</a> or 1,000 for a company rollout, the design can stay flexible and the pricing remains sensible.</p>
-          <p>I've worked with teams at <a href="/blog/amex-custom-badge-holders" class="text-accent hover:text-accent-hover">American Express</a>, <a href="/blog/clearscore-820-custom-badge-holders" class="text-accent hover:text-accent-hover">ClearScore</a>, and DriveScore, delivering holders for internal events, onboarding packs, and everyday office use. For more detail, see the <a href="/custom-id-card-holders/" class="text-accent hover:text-accent-hover">custom ID card holders service page</a>.</p>
+    <section id="about" class="py-20 sm:py-28">
+      <div class="wrap grid md:grid-cols-[300px_1fr] gap-10 lg:gap-20 items-center">
+        <img src="img/rhys.webp" width="566" height="543" alt="Rhys, who runs Fusion Creations" class="w-full max-w-[300px] h-auto rounded-lg" loading="lazy" decoding="async">
+        <div class="max-w-2xl text-lg leading-relaxed">
+          <h2 class="text-3xl sm:text-4xl font-bold mb-5">I'm Rhys, and I make every order</h2>
+          <p>I run Fusion Creations from the UK. Your holders are 3D printed to order in durable PLA and PETG plastics, with your colours, logo and names built in.</p>
+          <p class="mt-4">There are no expensive mould tools, so 20 <a href="/event-badge-holders/" class="text-link">event badge holders</a> or 1,000 for a company rollout can all be different. You can read more on the <a href="/custom-id-card-holders/" class="text-link">custom ID card holders page</a>.</p>
         </div>
       </div>
     </section>
 
-    <!-- Divider -->
-    <div class="section-divider"></div>
-
-    <!-- FAQ -->
-    <section id="faq" class="bg-page py-24 sm:py-32">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <div class="text-center mb-16 fade-in-up">
-          <p class="text-accent font-semibold tracking-[0.2em] uppercase text-sm mb-4">Common Questions</p>
-          <h2 class="text-3xl sm:text-4xl font-bold mb-4 tracking-tight">Custom ID card holder FAQ</h2>
-        </div>
-        <div class="max-w-3xl mx-auto space-y-6 fade-in-up">
-          <details class="group bg-card border border-border rounded-lg">
-            <summary class="flex items-center justify-between cursor-pointer px-6 py-4 text-text-primary font-semibold">
-              What are custom 3D printed ID card holders?
-              <i class="fa-solid fa-chevron-down text-text-subtle text-sm transition-transform group-open:rotate-180"></i>
-            </summary>
-            <div class="px-6 pb-4 text-text-muted leading-relaxed">
-              They are badge holders made around your company colours, logo, and employee names, so you are not limited to plain plastic sleeves.
-            </div>
+    <!-- Questions -->
+    <section id="faq" class="bg-surface py-20 sm:py-28">
+      <div class="wrap grid lg:grid-cols-[1fr_2fr] gap-10 lg:gap-20">
+        <h2 class="text-3xl sm:text-4xl font-bold">Custom ID card holder questions</h2>
+        <div>
+          <details class="faq">
+            <summary>What are custom 3D printed ID card holders?</summary>
+            <p>They are badge holders made around your company colours, logo, and employee names, so you are not limited to plain plastic sleeves.</p>
           </details>
-          <details class="group bg-card border border-border rounded-lg">
-            <summary class="flex items-center justify-between cursor-pointer px-6 py-4 text-text-primary font-semibold">
-              What is the minimum order quantity?
-              <i class="fa-solid fa-chevron-down text-text-subtle text-sm transition-transform group-open:rotate-180"></i>
-            </summary>
-            <div class="px-6 pb-4 text-text-muted leading-relaxed">
-              The minimum order is 20 holders. You can also order a sample first to check the design and finish. The largest single order so far was 820 units for ClearScore, delivered in 6 weeks.
-            </div>
+          <details class="faq">
+            <summary>What is the minimum order quantity?</summary>
+            <p>The minimum order is 20 holders. You can also order a sample first to check the design and finish. The largest single order so far was 820 units for ClearScore, delivered in 6 weeks.</p>
           </details>
-          <details class="group bg-card border border-border rounded-lg">
-            <summary class="flex items-center justify-between cursor-pointer px-6 py-4 text-text-primary font-semibold">
-              How long does delivery take?
-              <i class="fa-solid fa-chevron-down text-text-subtle text-sm transition-transform group-open:rotate-180"></i>
-            </summary>
-            <div class="px-6 pb-4 text-text-muted leading-relaxed">
-              Turnaround depends on order size. Small orders (under 100 units) take around 1 to 2 weeks. Larger orders of 500 or more units often take 4 to 6 weeks. We are UK-based and ship across the country.
-            </div>
+          <details class="faq">
+            <summary>How long does delivery take?</summary>
+            <p>Turnaround depends on order size. Small orders (under 100 units) take around 1 to 2 weeks. Larger orders of 500 or more units often take 4 to 6 weeks. We are UK-based and ship across the country.</p>
           </details>
-          <details class="group bg-card border border-border rounded-lg">
-            <summary class="flex items-center justify-between cursor-pointer px-6 py-4 text-text-primary font-semibold">
-              What materials are used?
-              <i class="fa-solid fa-chevron-down text-text-subtle text-sm transition-transform group-open:rotate-180"></i>
-            </summary>
-            <div class="px-6 pb-4 text-text-muted leading-relaxed">
-              I 3D print the holders using PLA and PETG plastics. They are lightweight, durable, and available in a wide range of colours, including translucent and textured finishes.
-            </div>
+          <details class="faq">
+            <summary>What materials are used?</summary>
+            <p>I 3D print the holders using PLA and PETG plastics. They are lightweight, durable, and available in a wide range of colours, including translucent and textured finishes.</p>
           </details>
-          <details class="group bg-card border border-border rounded-lg">
-            <summary class="flex items-center justify-between cursor-pointer px-6 py-4 text-text-primary font-semibold">
-              Can I customise the colours and add my company logo?
-              <i class="fa-solid fa-chevron-down text-text-subtle text-sm transition-transform group-open:rotate-180"></i>
-            </summary>
-            <div class="px-6 pb-4 text-text-muted leading-relaxed">
-              Yes. You can choose the holder colour, text colour, company logo, and employee name. Use the online designer tool to preview the holder in 3D before ordering.
-            </div>
+          <details class="faq">
+            <summary>Can I customise the colours and add my company logo?</summary>
+            <p>Yes. You can choose the holder colour, text colour, company logo, and employee name. Use the online designer tool to preview the holder in 3D before ordering.</p>
           </details>
-          <details class="group bg-card border border-border rounded-lg">
-            <summary class="flex items-center justify-between cursor-pointer px-6 py-4 text-text-primary font-semibold">
-              How much do custom ID card holders cost?
-              <i class="fa-solid fa-chevron-down text-text-subtle text-sm transition-transform group-open:rotate-180"></i>
-            </summary>
-            <div class="px-6 pb-4 text-text-muted leading-relaxed">
-              Logo-only holders start from £5.50 per unit. Holders with individual names or other personalisation start from £6 per unit. Final pricing depends on quantity, colours, logo detail, and deadline.
-            </div>
+          <details class="faq">
+            <summary>How much do custom ID card holders cost?</summary>
+            <p>Logo-only holders start from £5.50 per unit. Holders with individual names or other personalisation start from £6 per unit. Final pricing depends on quantity, colours, logo detail, and deadline.</p>
           </details>
         </div>
       </div>
     </section>
 
-    <!-- Divider -->
-    <div class="section-divider"></div>
-
-    <!-- Testimonials -->
-    <section id="testimonials" class="bg-surface py-24 sm:py-32">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <div class="text-center mb-16 fade-in-up">
-          <p class="text-accent font-semibold tracking-[0.2em] uppercase text-sm mb-4">Customer Proof</p>
-          <h2 class="text-3xl sm:text-4xl font-bold mb-4 tracking-tight">Used by teams that care about the details</h2>
+    <!-- Quote form -->
+    <section id="contact" class="py-20 sm:py-28" data-track-view="quote_form">
+      <div class="wrap grid lg:grid-cols-[1fr_1.2fr] gap-12 lg:gap-20 items-start">
+        <div class="max-w-lg">
+          <h2 class="text-4xl sm:text-5xl font-bold mb-5">Get a free mock-up</h2>
+          <p class="text-lg leading-relaxed">Send your colours and a rough quantity. I'll reply with a price and a mock-up before anything is made. I aim to reply within 24 hours.</p>
+          <p class="mt-6">Prefer email?<br><a href="mailto:contact.fusioncreations@gmail.com" class="text-link text-link--tall break-all">contact.fusioncreations@gmail.com</a></p>
         </div>
-        <div class="max-w-2xl mx-auto fade-in-up">
-          <blockquote class="bg-card border border-border rounded-xl p-8">
-            <p class="text-text-muted text-lg leading-relaxed mb-6">"Rhys created some bespoke ID holders for our team and we worked on the design ideas, what colour shades and materials could be possible to work within our budget and timeframe. Rhys even kindly shared videos and mock ups plus some sample ones, to help us decide on final designs and the team loved them! They have lasted well and other colleagues often ask where we got them from, a great service."</p>
-            <footer class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center">
-                <i class="fa-solid fa-building text-accent text-sm"></i>
-              </div>
-              <div>
-                <p class="text-text-primary font-semibold">American Express</p>
-                <p class="text-text-subtle text-sm">Internal Events Team</p>
-              </div>
-            </footer>
-          </blockquote>
-        </div>
-      </div>
-    </section>
-
-    <!-- Divider -->
-    <div class="section-divider"></div>
-
-    <!-- Contact -->
-    <section id="contact" class="bg-page py-24 sm:py-32">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <div class="text-center mb-16 fade-in-up">
-          <p class="text-accent font-semibold tracking-[0.2em] uppercase text-sm mb-4">Get Started</p>
-          <h2 class="text-3xl sm:text-4xl font-bold mb-4 tracking-tight">Request an ID holder quote</h2>
-          <p class="text-text-muted text-lg max-w-2xl mx-auto">Tell me the quantity, deadline, brand colours, and whether each holder needs individual names. I'll come back with the next steps and a quote.</p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
-          <!-- Contact info -->
-          <div class="fade-in-up" style="transition-delay: 0ms;">
-            <div class="flex items-start gap-4 mb-6">
-              <div class="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center flex-shrink-0 mt-1">
-                <i class="fa-solid fa-envelope text-accent"></i>
-              </div>
-              <div>
-                <h3 class="font-semibold text-lg mb-1">Email</h3>
-                <a href="mailto:contact.fusioncreations@gmail.com" class="text-accent hover:text-accent-hover transition-colors break-all">
-                  contact.fusioncreations@gmail.com
-                </a>
-              </div>
-            </div>
-            <p class="text-text-muted leading-relaxed">
-              Quantity, deadline, and whether each holder needs a different name all help me price the job with care. I aim to respond within 24 hours.
-            </p>
+        <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" action="/thanks" class="space-y-5">
+          <input type="hidden" name="form-name" value="contact">
+          <input type="hidden" name="page_url" id="page-url">
+          <input type="hidden" name="referrer" id="referrer">
+          <input type="hidden" name="utm_source" id="utm-source">
+          <input type="hidden" name="utm_medium" id="utm-medium">
+          <input type="hidden" name="utm_campaign" id="utm-campaign">
+          <input type="hidden" name="utm_term" id="utm-term">
+          <input type="hidden" name="utm_content" id="utm-content">
+          <input type="hidden" name="gclid" id="gclid">
+          <input type="hidden" name="project_type" id="project-type" value="custom_id_card_holders">
+          <p class="hidden">
+            <label>Don't fill this out: <input name="bot-field"></label>
+          </p>
+          <div>
+            <label for="name" class="field-label">Name</label>
+            <input type="text" id="name" name="name" autocomplete="name" required placeholder="Your name" class="field">
           </div>
-
-          <!-- Contact form -->
-          <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" action="/thanks" class="space-y-5 fade-in-up" style="transition-delay: 150ms;">
-            <input type="hidden" name="form-name" value="contact">
-            <input type="hidden" name="page_url" id="page-url">
-            <input type="hidden" name="referrer" id="referrer">
-            <input type="hidden" name="utm_source" id="utm-source">
-            <input type="hidden" name="utm_medium" id="utm-medium">
-            <input type="hidden" name="utm_campaign" id="utm-campaign">
-            <input type="hidden" name="utm_term" id="utm-term">
-            <input type="hidden" name="utm_content" id="utm-content">
-            <input type="hidden" name="gclid" id="gclid">
-            <input type="hidden" name="project_type" id="project-type" value="custom_id_card_holders">
-            <p class="hidden">
-              <label>Don't fill this out: <input name="bot-field"></label>
-            </p>
+          <div>
+            <label for="email" class="field-label">Email</label>
+            <input type="email" id="email" name="email" autocomplete="email" required placeholder="you@example.com" class="field">
+          </div>
+          <div>
+            <label for="company" class="field-label">Company <span>(optional)</span></label>
+            <input type="text" id="company" name="company" autocomplete="organization" placeholder="Company or organisation" class="field">
+          </div>
+          <div>
+            <label for="quantity" class="field-label">Approx. quantity</label>
+            <select id="quantity" name="quantity" required class="field">
+              <option value="">Select range</option>
+              <option value="sample_only">Just a sample for now</option>
+              <option value="20_49">20 to 49</option>
+              <option value="50_100">50 to 100</option>
+              <option value="101_250">101 to 250</option>
+              <option value="251_500">251 to 500</option>
+              <option value="501_plus">501+</option>
+              <option value="not_sure">Not sure yet</option>
+            </select>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div>
-              <label for="name" class="block text-sm font-semibold mb-2">Name</label>
-              <input type="text" id="name" name="name" autocomplete="name" required placeholder="Your name"
-                class="glow-input w-full bg-card border border-border rounded-lg px-4 py-3 text-text-primary placeholder-text-subtle focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-shadow">
+              <label for="deadline" class="field-label">Deadline / event date <span>(optional)</span></label>
+              <input type="date" id="deadline" name="deadline" class="field">
             </div>
             <div>
-              <label for="email" class="block text-sm font-semibold mb-2">Email</label>
-              <input type="email" id="email" name="email" autocomplete="email" required placeholder="you@example.com"
-                class="glow-input w-full bg-card border border-border rounded-lg px-4 py-3 text-text-primary placeholder-text-subtle focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-shadow">
-            </div>
-            <div>
-              <label for="company" class="block text-sm font-semibold mb-2">Company <span class="text-text-subtle font-normal">(optional)</span></label>
-              <input type="text" id="company" name="company" autocomplete="organization" placeholder="Company or organisation"
-                class="glow-input w-full bg-card border border-border rounded-lg px-4 py-3 text-text-primary placeholder-text-subtle focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-shadow">
-            </div>
-            <div>
-              <label for="quantity" class="block text-sm font-semibold mb-2">Approx. quantity</label>
-              <select id="quantity" name="quantity" required
-                class="glow-input w-full bg-card border border-border rounded-lg px-4 py-3 text-text-primary focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-shadow">
-                <option value="">Select range</option>
-                <option value="sample_only">Just a sample for now</option>
-                <option value="20_49">20 to 49</option>
-                <option value="50_100">50 to 100</option>
-                <option value="101_250">101 to 250</option>
-                <option value="251_500">251 to 500</option>
-                <option value="501_plus">501+</option>
+              <label for="personalisation" class="field-label">Individual names?</label>
+              <select id="personalisation" name="individual_names" required class="field">
+                <option value="">Select one</option>
+                <option value="yes">Yes</option>
+                <option value="no">No</option>
                 <option value="not_sure">Not sure yet</option>
               </select>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-              <div>
-                <label for="deadline" class="block text-sm font-semibold mb-2">Deadline / event date <span class="text-text-subtle font-normal">(optional)</span></label>
-                <input type="date" id="deadline" name="deadline"
-                  class="glow-input w-full bg-card border border-border rounded-lg px-4 py-3 text-text-primary focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-shadow">
-              </div>
-              <div>
-                <label for="personalisation" class="block text-sm font-semibold mb-2">Individual names?</label>
-                <select id="personalisation" name="individual_names" required
-                  class="glow-input w-full bg-card border border-border rounded-lg px-4 py-3 text-text-primary focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-shadow">
-                  <option value="">Select one</option>
-                  <option value="yes">Yes</option>
-                  <option value="no">No</option>
-                  <option value="not_sure">Not sure yet</option>
-                </select>
-              </div>
-            </div>
-            <div>
-              <label for="message" class="block text-sm font-semibold mb-2">Project details</label>
-              <textarea id="message" name="message" required rows="5" placeholder="Tell me about your colours, logo, event, deadline, or anything else that matters..."
-                class="glow-input w-full bg-card border border-border rounded-lg px-4 py-3 text-text-primary placeholder-text-subtle focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-shadow resize-y"></textarea>
-            </div>
-            <div>
-              <label for="logo-file" class="block text-sm font-semibold mb-2">Logo file <span class="text-text-subtle font-normal">(optional)</span></label>
-              <input type="file" id="logo-file" name="logo_file" accept=".svg,.ai,.eps,.pdf,.png,.jpg,.jpeg" aria-describedby="logo-file-help"
-                class="glow-input block w-full bg-card border border-border rounded-lg px-4 py-3 text-text-muted file:mr-4 file:rounded-md file:border-0 file:bg-accent file:px-4 file:py-2 file:text-sm file:font-semibold file:text-page hover:file:bg-accent-hover focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-shadow">
-              <p id="logo-file-help" class="text-text-subtle text-sm mt-2">SVG, AI, EPS or PDF is best. PNG and JPG are fine for a mock-up. Up to 7 MB.</p>
-            </div>
-            <div>
-              <label for="heard-about" class="block text-sm font-semibold mb-2">How did you hear about me? <span class="text-text-subtle font-normal">(optional)</span></label>
-              <select id="heard-about" name="heard_about"
-                class="glow-input w-full bg-card border border-border rounded-lg px-4 py-3 text-text-primary focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-shadow">
-                <option value="">Select one</option>
-                <option value="search">Google or another search</option>
-                <option value="ai_assistant">ChatGPT or another AI assistant</option>
-                <option value="recommendation">Someone recommended you</option>
-                <option value="seen_holder">I saw one of your holders</option>
-                <option value="email">You emailed me</option>
-                <option value="social">LinkedIn or social media</option>
-                <option value="other">Somewhere else</option>
-              </select>
-            </div>
-            <button type="submit"
-              class="glow-btn w-full sm:w-auto bg-accent hover:bg-accent-hover text-page font-semibold px-8 py-3 rounded-lg">
-              Request Quote
-            </button>
-          </form>
-        </div>
+          </div>
+          <div>
+            <label for="message" class="field-label">Project details</label>
+            <textarea id="message" name="message" required rows="5" placeholder="Tell me about your colours, logo, event, deadline, or anything else that matters..." class="field"></textarea>
+          </div>
+          <div>
+            <label for="logo-file" class="field-label">Logo file <span>(optional)</span></label>
+            <input type="file" id="logo-file" name="logo_file" accept=".svg,.ai,.eps,.pdf,.png,.jpg,.jpeg" aria-describedby="logo-file-help" class="field">
+            <p id="logo-file-help" class="text-text-muted mt-2">SVG, AI, EPS or PDF is best. PNG and JPG are fine for a mock-up. Up to 7 MB.</p>
+          </div>
+          <div>
+            <label for="heard-about" class="field-label">How did you hear about me? <span>(optional)</span></label>
+            <select id="heard-about" name="heard_about" class="field">
+              <option value="">Select one</option>
+              <option value="search">Google or another search</option>
+              <option value="ai_assistant">ChatGPT or another AI assistant</option>
+              <option value="recommendation">Someone recommended you</option>
+              <option value="seen_holder">I saw one of your holders</option>
+              <option value="email">You emailed me</option>
+              <option value="social">LinkedIn or social media</option>
+              <option value="other">Somewhere else</option>
+            </select>
+          </div>
+          <button type="submit" class="btn w-full sm:w-auto">Request quote</button>
+        </form>
       </div>
     </section>
   </main>
@@ -652,251 +510,10 @@
     </div>
   </footer>
 
-  <!-- Lightbox modal -->
-  <div id="lightbox" class="fixed inset-0 z-[100] hidden items-center justify-center bg-page/90 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Image lightbox">
-    <button id="lightbox-close" class="absolute top-6 right-6 text-white text-3xl hover:text-accent transition-colors focus:outline-none" aria-label="Close lightbox">
-      <i class="fa-solid fa-xmark"></i>
-    </button>
-    <img id="lightbox-img" src="" alt="" class="max-w-[90vw] max-h-[85vh] rounded-lg shadow-2xl">
-  </div>
-
-  <script src="js/turntable.js?v=20261222-1" defer></script>
   <script src="js/nav.js?v=20261226-1" defer></script>
+  <script src="js/desk.js?v=20261226-1" defer></script>
   <script src="js/consent.js?v=20260529-1" defer></script>
   <script src="js/lead-form.js?v=20261222-1" defer></script>
   <script src="js/page-insights.js?v=20261222-1" defer></script>
-  <script>
-    (() => {
-      // --- Year ---
-      document.getElementById('year').textContent = new Date().getFullYear();
-
-      // --- Navbar scroll effect ---
-      const navbar = document.getElementById('navbar');
-      const heroSection = document.getElementById('home');
-
-      const navObserver = new IntersectionObserver(
-        ([entry]) => {
-          navbar.classList.toggle('nav-scrolled', !entry.isIntersecting);
-        },
-        { threshold: 0.1 }
-      );
-      navObserver.observe(heroSection);
-
-      // --- Mobile menu toggle ---
-      const menuToggle = document.getElementById('menu-toggle');
-      const mobileMenu = document.getElementById('mobile-menu');
-      const menuIcon = menuToggle.querySelector('i');
-
-      menuToggle.addEventListener('click', () => {
-        const isOpen = !mobileMenu.classList.contains('hidden');
-        mobileMenu.classList.toggle('hidden');
-        menuIcon.classList.toggle('fa-bars', isOpen);
-        menuIcon.classList.toggle('fa-xmark', !isOpen);
-        menuToggle.setAttribute('aria-expanded', String(!isOpen));
-      });
-
-      // Close mobile menu on link click
-      document.querySelectorAll('.mobile-nav-link').forEach(link => {
-        link.addEventListener('click', () => {
-          mobileMenu.classList.add('hidden');
-          menuIcon.classList.add('fa-bars');
-          menuIcon.classList.remove('fa-xmark');
-          menuToggle.setAttribute('aria-expanded', 'false');
-        });
-      });
-
-      // --- Active nav link highlighting ---
-      const sections = document.querySelectorAll('section[id], #home');
-      const navLinks = document.querySelectorAll('.nav-link');
-
-      const sectionObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              const id = entry.target.id;
-              navLinks.forEach(link => {
-                link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
-                link.classList.toggle('text-accent', link.getAttribute('href') === `#${id}`);
-                link.classList.toggle('text-text-muted', link.getAttribute('href') !== `#${id}`);
-              });
-            }
-          });
-        },
-        { rootMargin: '-40% 0px -60% 0px' }
-      );
-      sections.forEach(section => sectionObserver.observe(section));
-
-      // --- Lightbox ---
-      const portfolioCards = document.querySelectorAll('.portfolio-card');
-      const lightbox = document.getElementById('lightbox');
-      const lightboxImg = document.getElementById('lightbox-img');
-      const lightboxClose = document.getElementById('lightbox-close');
-      let previousFocus = null;
-
-      function openLightbox(src, alt) {
-        previousFocus = document.activeElement;
-        lightboxImg.src = src;
-        lightboxImg.alt = alt;
-        lightbox.classList.remove('hidden');
-        lightbox.classList.add('flex');
-        document.body.classList.add('lightbox-open');
-        lightboxClose.focus();
-      }
-
-      function closeLightbox() {
-        lightbox.classList.add('hidden');
-        lightbox.classList.remove('flex');
-        document.body.classList.remove('lightbox-open');
-        lightboxImg.src = '';
-        if (previousFocus) previousFocus.focus();
-      }
-
-      portfolioCards.forEach(card => {
-        card.addEventListener('click', () => {
-          const img = card.querySelector('img');
-          openLightbox(img.src, img.alt);
-        });
-      });
-
-      lightboxClose.addEventListener('click', closeLightbox);
-
-      lightbox.addEventListener('click', (e) => {
-        if (e.target === lightbox) closeLightbox();
-      });
-
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) {
-          closeLightbox();
-        }
-      });
-
-      // Focus trap inside lightbox
-      lightbox.addEventListener('keydown', (e) => {
-        if (e.key === 'Tab') {
-          e.preventDefault();
-          lightboxClose.focus();
-        }
-      });
-
-      // --- Scroll-triggered fade-in animations ---
-      const fadeElements = document.querySelectorAll('.fade-in-up');
-      const motionOk = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      if (motionOk) {
-        const fadeObserver = new IntersectionObserver(
-          (entries) => {
-            entries.forEach(entry => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-                fadeObserver.unobserve(entry.target);
-              }
-            });
-          },
-          { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
-        );
-        fadeElements.forEach(el => fadeObserver.observe(el));
-      } else {
-        fadeElements.forEach(el => el.classList.add('visible'));
-      }
-
-      // --- Scroll progress bar + hero parallax + orb parallax ---
-      const scrollProgress = document.getElementById('scroll-progress');
-      const heroBg = document.getElementById('hero-bg');
-
-      window.addEventListener('scroll', () => {
-        const scrollTop = window.scrollY;
-        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-
-        // Progress bar
-        const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-        scrollProgress.style.width = progress + '%';
-
-        // Hero parallax: image moves at 40% of scroll speed
-        if (motionOk) {
-          heroBg.style.transform = `translateY(${scrollTop * 0.4}px)`;
-        }
-      }, { passive: true });
-
-      // --- Card tilt effect ---
-      if (motionOk) {
-        portfolioCards.forEach(card => {
-          card.addEventListener('mousemove', (e) => {
-            const rect = card.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            const centerX = rect.width / 2;
-            const centerY = rect.height / 2;
-            const rotateX = ((y - centerY) / centerY) * -8;
-            const rotateY = ((x - centerX) / centerX) * 8;
-            card.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-8px)`;
-          });
-
-          card.addEventListener('mouseleave', () => {
-            card.style.transform = '';
-          });
-        });
-      }
-
-      // --- Lazy-load the 3D designer dependencies ---
-      const designerSection = document.getElementById('designer');
-      let designerLoadPromise = null;
-
-      function loadScript(src) {
-        return new Promise((resolve, reject) => {
-          const existing = document.querySelector(`script[src="${src}"]`);
-          if (existing) {
-            if (existing.dataset.loaded === 'true') {
-              resolve();
-              return;
-            }
-            existing.addEventListener('load', resolve, { once: true });
-            existing.addEventListener('error', reject, { once: true });
-            return;
-          }
-
-          const script = document.createElement('script');
-          script.src = src;
-          script.async = false;
-          script.onload = () => {
-            script.dataset.loaded = 'true';
-            resolve();
-          };
-          script.onerror = reject;
-          document.body.appendChild(script);
-        });
-      }
-
-      function loadDesigner() {
-        if (!designerLoadPromise) {
-          designerLoadPromise = loadScript('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js')
-            .then(() => loadScript('https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js'))
-            .then(() => loadScript('https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js'))
-            .then(() => loadScript('js/designer.js'))
-            .catch((error) => {
-              console.error('Designer failed to load', error);
-            });
-        }
-        return designerLoadPromise;
-      }
-
-      if (designerSection) {
-        if ('IntersectionObserver' in window) {
-          const designerObserver = new IntersectionObserver((entries) => {
-            if (entries.some(entry => entry.isIntersecting)) {
-              loadDesigner();
-              designerObserver.disconnect();
-            }
-          }, { rootMargin: '600px 0px' });
-          designerObserver.observe(designerSection);
-        } else {
-          loadDesigner();
-        }
-
-        document.querySelectorAll('a[href="#designer"], a[href="/#designer"]').forEach(link => {
-          link.addEventListener('click', loadDesigner, { once: true });
-        });
-      }
-    })();
-  </script>
 </body>
 </html>

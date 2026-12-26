@@ -2,10 +2,6 @@
   // =============================================
   // SHARED STATE
   // =============================================
-  let holderColour = '#bdb8ae';
-  let detailColour = '#2a2a2a';
-  let primaryText = 'JANE';
-  let secondaryText = 'DOE';
   let logoImage = null;
   let logoTrimBounds = null;
   let removeWhiteBg = true;
@@ -32,6 +28,15 @@
   const fontScaleValue = document.getElementById('font-scale-value');
   const downloadBtn = document.getElementById('download-preview');
   const quoteBtn = document.getElementById('get-quote');
+  const container = document.getElementById('three-container');
+
+  // The inputs hold the starting values, so a client picked at the top of the page carries through.
+  let holderColour = colourInput.value;
+  let detailColour = detailColourInput.value;
+  let primaryText = primaryInput.value;
+  let secondaryText = secondaryInput.value;
+  colourHex.textContent = holderColour.toUpperCase();
+  detailColourHex.textContent = detailColour.toUpperCase();
 
   // =============================================
   // UTILITIES
@@ -135,12 +140,19 @@
     }
 
     // Text
-    const fontSize = Math.round(72 * fontScale);
     const textX = TEX_W * 0.09;
+    const lines = [primaryText, secondaryText].map((line) => line.toUpperCase());
+    const fontFor = (size) => `900 ${size}px "Schibsted Grotesk", system-ui, sans-serif`;
+    let fontSize = Math.round(72 * fontScale);
     const textBaseY = TEX_H - TEX_H * 0.1;
 
     ctx.save();
-    ctx.font = `900 ${fontSize}px Inter, system-ui, sans-serif`;
+    ctx.font = fontFor(fontSize);
+    // Long names shrink until they fit across the holder.
+    const widest = Math.max(...lines.map((line) => ctx.measureText(line).width));
+    const room = TEX_W - textX * 2;
+    if (widest > room) fontSize = Math.floor(fontSize * room / widest);
+    ctx.font = fontFor(fontSize);
     ctx.textAlign = 'left';
 
     function drawText(text, x, y) {
@@ -154,11 +166,11 @@
     }
 
     if (secondaryText.trim()) {
-      drawText(secondaryText.toUpperCase(), textX, textBaseY);
+      drawText(lines[1], textX, textBaseY);
     }
     if (primaryText.trim()) {
       const lineGap = secondaryText.trim() ? (fontSize + 12) : 0;
-      drawText(primaryText.toUpperCase(), textX, textBaseY - lineGap);
+      drawText(lines[0], textX, textBaseY - lineGap);
     }
     ctx.restore();
   }
@@ -166,144 +178,158 @@
   // =============================================
   // THREE.JS 3D SCENE
   // =============================================
-  const container = document.getElementById('three-container');
-  if (!container || typeof THREE === 'undefined') return;
+  // Stays null when this device can't show 3D. The form still works without it.
+  let preview = null;
 
-  const scene = new THREE.Scene();
-  scene.background = null;
+  function startPreview() {
+    const scene = new THREE.Scene();
+    scene.background = null;
 
-  const camera = new THREE.PerspectiveCamera(40, 400 / 560, 0.1, 2000);
-  camera.position.set(0, 200, 500);
+    const camera = new THREE.PerspectiveCamera(40, 400 / 560, 0.1, 2000);
+    camera.position.set(0, 200, 500);
 
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setSize(400, 560);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  renderer.outputEncoding = THREE.sRGBEncoding;
-  container.appendChild(renderer.domElement);
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setSize(400, 560);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.outputEncoding = THREE.sRGBEncoding;
+    container.appendChild(renderer.domElement);
 
-  // Lighting
-  const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
-  scene.add(ambientLight);
+    // Lighting
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.35);
+    scene.add(ambientLight);
 
-  const keyLight = new THREE.DirectionalLight(0xffffff, 1.0);
-  keyLight.position.set(200, 300, 500);
-  scene.add(keyLight);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 0.65);
+    keyLight.position.set(200, 300, 500);
+    scene.add(keyLight);
 
-  const fillLight = new THREE.DirectionalLight(0xffffff, 0.3);
-  fillLight.position.set(-200, -100, 300);
-  scene.add(fillLight);
+    const fillLight = new THREE.DirectionalLight(0xffffff, 0.2);
+    fillLight.position.set(-200, -100, 300);
+    scene.add(fillLight);
 
-  const rimLight = new THREE.DirectionalLight(0xffffff, 0.2);
-  rimLight.position.set(0, 0, -400);
-  scene.add(rimLight);
+    const rimLight = new THREE.DirectionalLight(0xffffff, 0.2);
+    rimLight.position.set(0, 0, -400);
+    scene.add(rimLight);
 
-  // OrbitControls
-  const controls = new THREE.OrbitControls(camera, renderer.domElement);
-  controls.enableDamping = true;
-  controls.dampingFactor = 0.08;
-  controls.enableZoom = true;
-  controls.minDistance = 100;
-  controls.maxDistance = 800;
-  controls.enablePan = false;
-  controls.autoRotate = true;
-  controls.autoRotateSpeed = 1.5;
+    // OrbitControls
+    const controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.08;
+    controls.enableZoom = true;
+    controls.minDistance = 100;
+    controls.maxDistance = 800;
+    controls.enablePan = false;
+    controls.autoRotate = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    controls.autoRotateSpeed = 1.5;
 
-  controls.addEventListener('start', () => { controls.autoRotate = false; });
+    controls.addEventListener('start', () => { controls.autoRotate = false; });
 
-  // =============================================
-  // MATERIALS
-  // =============================================
-  const holderMaterial = new THREE.MeshStandardMaterial({
-    color: holderColour,
-    roughness: 0.45,
-    metalness: 0.05,
-  });
-
-  // Overlay texture for custom logo + text
-  const overlayTexture = new THREE.CanvasTexture(texCanvas);
-  overlayTexture.encoding = THREE.sRGBEncoding;
-
-  const overlayMaterial = new THREE.MeshBasicMaterial({
-    map: overlayTexture,
-    transparent: true,
-    depthWrite: false,
-    polygonOffset: true,
-    polygonOffsetFactor: -1,
-  });
-
-  // Track references
-  let modelGroup = null;
-  let overlayPlane = null;
-
-  // =============================================
-  // LOAD GLB MODEL
-  // =============================================
-  const loader = new THREE.GLTFLoader();
-
-  loader.load('img/blank.glb', (gltf) => {
-    modelGroup = gltf.scene;
-
-    // Apply holder material to all meshes
-    modelGroup.traverse((child) => {
-      if (child.isMesh) {
-        child.material = holderMaterial;
-      }
+    // =============================================
+    // MATERIALS
+    // =============================================
+    const holderMaterial = new THREE.MeshStandardMaterial({
+      roughness: 0.45,
+      metalness: 0.05,
     });
 
-    // Centre and scale the model
-    const box = new THREE.Box3().setFromObject(modelGroup);
-    const center = box.getCenter(new THREE.Vector3());
-    const size = box.getSize(new THREE.Vector3());
+    // Overlay texture for custom logo + text
+    const overlayTexture = new THREE.CanvasTexture(texCanvas);
+    overlayTexture.encoding = THREE.sRGBEncoding;
 
-    modelGroup.position.sub(center);
+    const overlayMaterial = new THREE.MeshBasicMaterial({
+      map: overlayTexture,
+      transparent: true,
+      depthWrite: false,
+      polygonOffset: true,
+      polygonOffsetFactor: -1,
+    });
 
-    const maxDim = Math.max(size.x, size.y, size.z);
-    const scale = 300 / maxDim;
-    modelGroup.scale.setScalar(scale);
+    // Track references
+    let modelGroup = null;
+    let overlayPlane = null;
 
-    scene.add(modelGroup);
+    // =============================================
+    // LOAD GLB MODEL
+    // =============================================
+    const loader = new THREE.GLTFLoader();
 
-    // --- Create overlay plane for logo + text ---
-    const scaledBox = new THREE.Box3().setFromObject(modelGroup);
-    const sSize = scaledBox.getSize(new THREE.Vector3());
-    const sCenter = scaledBox.getCenter(new THREE.Vector3());
+    loader.load('img/blank.glb', (gltf) => {
+      modelGroup = gltf.scene;
 
-    // Overlay covers the front face (XY plane at max Z)
-    const planeW = sSize.x * 0.88;
-    const planeH = sSize.y * 0.88;
-    const planeGeo = new THREE.PlaneGeometry(planeW, planeH);
-    overlayPlane = new THREE.Mesh(planeGeo, overlayMaterial);
-    overlayPlane.position.set(sCenter.x, sCenter.y, scaledBox.max.z + 0.3);
-    scene.add(overlayPlane);
+      // Apply holder material to all meshes
+      modelGroup.traverse((child) => {
+        if (child.isMesh) {
+          child.material = holderMaterial;
+        }
+      });
 
-    // Adjust camera and controls
-    const dist = Math.max(sSize.x, sSize.y) * 1.8;
-    camera.position.set(0, 0, dist);
-    controls.target.set(0, 0, 0);
-    controls.minDistance = dist * 0.5;
-    controls.maxDistance = dist * 3;
-    controls.update();
+      // Centre and scale the model
+      const box = new THREE.Box3().setFromObject(modelGroup);
+      const center = box.getCenter(new THREE.Vector3());
+      const size = box.getSize(new THREE.Vector3());
 
-    // Initial draw
-    update();
-  });
+      modelGroup.position.sub(center);
+
+      const maxDim = Math.max(size.x, size.y, size.z);
+      const scale = 300 / maxDim;
+      modelGroup.scale.setScalar(scale);
+
+      scene.add(modelGroup);
+
+      // --- Create overlay plane for logo + text ---
+      const scaledBox = new THREE.Box3().setFromObject(modelGroup);
+      const sSize = scaledBox.getSize(new THREE.Vector3());
+      const sCenter = scaledBox.getCenter(new THREE.Vector3());
+
+      // Overlay covers the front face (XY plane at max Z)
+      const planeW = sSize.x * 0.88;
+      const planeH = sSize.y * 0.88;
+      const planeGeo = new THREE.PlaneGeometry(planeW, planeH);
+      overlayPlane = new THREE.Mesh(planeGeo, overlayMaterial);
+      overlayPlane.position.set(sCenter.x, sCenter.y, scaledBox.max.z + 0.3);
+      scene.add(overlayPlane);
+
+      // Adjust camera and controls
+      const dist = Math.max(sSize.x, sSize.y) * 1.8;
+      camera.position.set(0, 0, dist);
+      controls.target.set(0, 0, 0);
+      controls.minDistance = dist * 0.5;
+      controls.maxDistance = dist * 3;
+      controls.update();
+
+      // Initial draw
+      update();
+    });
+
+    // --- Render loop ---
+    function animate() {
+      requestAnimationFrame(animate);
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    return { scene, camera, renderer, holderMaterial, overlayTexture };
+  }
 
   // =============================================
   // UPDATE
   // =============================================
   function update() {
-    holderMaterial.color.set(holderColour);
+    if (!preview) return;
+    // three.js r128 works in linear colour, so the picked colour has to be converted.
+    preview.holderMaterial.color.set(holderColour).convertSRGBToLinear();
     drawOverlayTexture();
-    overlayTexture.needsUpdate = true;
+    preview.overlayTexture.needsUpdate = true;
   }
 
-  // --- Render loop ---
-  function animate() {
-    requestAnimationFrame(animate);
-    controls.update();
-    renderer.render(scene, camera);
+  try {
+    preview = startPreview();
+    update();
+    // The canvas can only draw this weight once the page font has loaded.
+    document.fonts.load('900 72px "Schibsted Grotesk"').then(update);
+  } catch (error) {
+    window.fcShowDesignerFallback();
   }
-  animate();
 
   // =============================================
   // EVENT HANDLING
@@ -387,7 +413,10 @@
 
   function handleFile(file) {
     if (!file || !file.type.startsWith('image/')) return;
-    if (file.size > 5 * 1024 * 1024) { alert('Logo must be under 5MB.'); return; }
+    if (file.size > 5 * 1024 * 1024) {
+      logoInfo.textContent = 'That file is too big. Please use a logo under 5 MB.';
+      return;
+    }
     logoInfo.textContent = file.name;
     logoRemove.classList.remove('hidden');
     dropzone.classList.add('has-logo');
@@ -409,7 +438,7 @@
     logoImage = null;
     logoTrimBounds = null;
     fileInput.value = '';
-    logoInfo.textContent = 'Click or drag to upload';
+    logoInfo.textContent = 'or drag one here';
     logoRemove.classList.add('hidden');
     dropzone.classList.remove('has-logo');
     update();
@@ -417,6 +446,8 @@
 
   // Download (captures the 3D view)
   downloadBtn.addEventListener('click', () => {
+    if (!preview) return;
+    const { renderer, scene, camera } = preview;
     renderer.render(scene, camera);
     const link = document.createElement('a');
     link.download = 'fusion-creations-preview.png';

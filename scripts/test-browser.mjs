@@ -2,6 +2,7 @@
 // Usage: npm run test:browser -- --only=home
 import fs from 'node:fs';
 import http from 'node:http';
+import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -10,7 +11,7 @@ import { chromium } from 'playwright';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const publicDir = path.join(root, 'public');
 const only = process.argv.find((arg) => arg.startsWith('--only='))?.slice(7).toLowerCase() || '';
-const PARALLEL = 4;
+const PARALLEL = Math.min(8, Math.max(2, Math.floor(os.cpus().length / 2)));
 
 const PAGES = {
   home: '/',
@@ -81,7 +82,8 @@ const readForm = (doc) => {
     form: ['name', 'method', 'action', 'enctype', 'netlify-honeypot'].map((key) => form.getAttribute(key)),
     fields: [...form.querySelectorAll('input, select, textarea')].map((el) => [
       el.tagName, el.name, el.getAttribute('type'), el.required, el.id, el.getAttribute('accept'),
-      el.type === 'hidden' ? el.getAttribute('value') : null,
+      // Other hidden fields are filled in by lead-form.js.
+      ['form-name', 'project_type', 'form_stage'].includes(el.name) ? el.getAttribute('value') : null,
       el.tagName === 'SELECT' ? [...el.options].map((option) => option.getAttribute('value')) : null,
     ]).sort((x, y) => String(x[1]).localeCompare(String(y[1]))),
   };
@@ -118,6 +120,7 @@ for (const [label, route] of Object.entries(PAGES)) {
     const button = page.locator('#menu-toggle');
     const menu = page.locator('#mobile-menu');
     check(await button.getAttribute('aria-expanded') === 'false' && await menu.isHidden(), 'menu should start closed');
+    check((await page.locator('.site-header .btn').boundingBox()).height < 50, 'header button wraps onto two lines');
     await button.click();
     check(await button.getAttribute('aria-expanded') === 'true' && await menu.isVisible(), 'menu did not open');
     await page.keyboard.press('Escape');
@@ -125,6 +128,121 @@ for (const [label, route] of Object.entries(PAGES)) {
     check(await page.evaluate(() => document.activeElement.id === 'menu-toggle'), 'focus did not return to the button');
   });
 }
+
+const HOME = PAGES.home;
+const CONTACT_LINKS = 'a[href$="#contact"]';
+
+test('home order', { path: HOME }, async (page) => {
+  same(await page.$$eval('main > section', (all) => all.map((el) => el.id)), ['home', 'portfolio', 'pricing', 'designer', 'testimonials', 'about', 'faq', 'contact'], 'section order');
+  same(await page.$$eval('[data-track-view]', (all) => all.map((el) => `${el.id}:${el.dataset.trackView}`)), ['pricing:pricing', 'testimonials:proof', 'contact:quote_form'], 'tracked sections');
+});
+test('home facts', { path: HOME }, async (page) => {
+  const text = (await page.innerText('main')).replace(/\s+/g, ' ');
+  for (const fact of ['£5.50', '£6', '£5 plus postage', '20 holders', '820 holders']) check(text.includes(fact), `missing "${fact}"`);
+});
+test('home form unchanged', { path: HOME }, async (page) => {
+  same(await page.evaluate(readForm), await onBefore(page, HOME, readForm), 'form');
+});
+test('home works without JavaScript', { path: HOME, javaScript: false }, async (page) => {
+  for (const selector of ['#desk-photos img[data-client="clearscore"]', 'h1', '#pricing dl', 'form[name="contact"] [type="submit"]']) {
+    check(await page.locator(selector).isVisible(), `${selector} is not visible`);
+  }
+  check(await page.locator('#desk-photos img[data-client="clearscore"]').evaluate((el) => el.naturalWidth > 0 && getComputedStyle(el).opacity === '1'), 'first photo is not showing');
+});
+test('home quote buttons tracked', { path: HOME }, async (page) => {
+  const links = await page.$$eval(CONTACT_LINKS, (all) => all.map((el) => [el.dataset.trackCta, el.dataset.trackLocation]));
+  check(links.length >= 3 && links.every(([cta, place]) => cta === 'quote' && place), `untracked: ${JSON.stringify(links)}`);
+  check(new Set(links.map(([, place]) => place)).size === links.length, 'two buttons share a location');
+});
+
+// Counts which desk photo is showing, on every frame.
+const watchPhotos = () => {
+  window.shown = new Set();
+  const look = () => {
+    document.querySelectorAll('#desk-photos img').forEach((el) => { if (Number(getComputedStyle(el).opacity) > 0.01) window.shown.add(el.dataset.client); });
+    requestAnimationFrame(look);
+  };
+  look();
+};
+const pick = (page, client) => page.click(`#client-picker button[data-client="${client}"]`);
+const photoShows = (page, client) => page.waitForFunction((name) => [...document.querySelectorAll('#desk-photos img')].every((el) => (getComputedStyle(el).opacity === '1') === (el.dataset.client === name) && (getComputedStyle(el).opacity === '0') === (el.dataset.client !== name)), client);
+
+test('home client picker', { path: HOME }, async (page) => {
+  await pick(page, 'amex');
+  await photoShows(page, 'amex');
+  same(await page.$$eval('#client-picker button', (all) => all.map((el) => el.getAttribute('aria-pressed'))), ['false', 'true', 'false'], 'pressed buttons');
+  check(await page.inputValue('#holder-colour') === '#254a72', 'holder colour did not follow');
+  same(await page.$$eval('#desk-photos img:not([aria-hidden])', (all) => all.map((el) => el.dataset.client)), ['amex'], 'photo read by screen readers');
+});
+const slowPhotos = (context) => context.route(/desk-(amex|drivescore)/, async (route) => {
+  await new Promise((resolve) => setTimeout(resolve, 800));
+  await route.continue();
+});
+test('home last client wins', { path: HOME, before: slowPhotos }, async (page) => {
+  await page.evaluate(watchPhotos);
+  await pick(page, 'amex');
+  await pick(page, 'drivescore');
+  await page.waitForTimeout(300);
+  check(await page.locator('#desk-photos img[data-client="clearscore"]').evaluate((el) => getComputedStyle(el).opacity === '1'), 'old photo left before the new one arrived');
+  await photoShows(page, 'drivescore');
+  check(!(await page.evaluate(() => [...window.shown])).includes('amex'), 'the skipped photo flashed up');
+});
+test('home reduced motion', { path: HOME, reducedMotion: true }, async (page) => {
+  const styles = await page.$$eval('#desk-photos img', (all) => all.map((el) => [getComputedStyle(el).transitionProperty, parseFloat(getComputedStyle(el).transitionDuration)]));
+  check(styles.every(([property, seconds]) => property === 'opacity' && seconds <= 0.2), JSON.stringify(styles));
+});
+
+const openDesigner = async (page) => {
+  await page.locator('#designer').scrollIntoViewIfNeeded();
+  await page.waitForSelector('#three-container canvas', { timeout: 10000 });
+};
+test('home designer follows colour', { path: HOME }, async (page) => {
+  await pick(page, 'amex');
+  await openDesigner(page);
+  check(await page.textContent('#colour-hex') === '#254A72', `shows ${await page.textContent('#colour-hex')}`);
+  await page.evaluate(() => scrollTo(0, 0));
+  await pick(page, 'drivescore');
+  check(await page.textContent('#colour-hex') === '#7F3FAE', 'open designer did not follow the picker');
+});
+const recordText = (context) => context.addInitScript(() => {
+  window.drawn = [];
+  const fillText = CanvasRenderingContext2D.prototype.fillText;
+  CanvasRenderingContext2D.prototype.fillText = function (text, x, y) {
+    window.drawn.push({ text, right: x + this.measureText(text).width, width: this.canvas.width });
+    fillText.call(this, text, x, y);
+  };
+});
+test('home designer long name', { path: HOME, before: recordText }, async (page) => {
+  await openDesigner(page);
+  for (const name of ['WWWWWWWWWWWWWWWWWWWW', '\u{1F600} Sam', '<b>x</b>']) {
+    await page.evaluate(() => { window.drawn = []; });
+    await page.fill('#primary-text', name);
+    await page.waitForFunction((text) => window.drawn.some((item) => item.text === text), name.toUpperCase());
+    const item = await page.evaluate((text) => window.drawn.find((entry) => entry.text === text), name.toUpperCase());
+    check(item.right <= item.width * 0.92, `"${name}" runs off the holder (${Math.round(item.right)} of ${item.width})`);
+  }
+});
+const noWebGl = (context) => context.addInitScript(() => {
+  const getContext = HTMLCanvasElement.prototype.getContext;
+  HTMLCanvasElement.prototype.getContext = function (type, ...rest) { return /webgl/.test(type) ? null : getContext.call(this, type, ...rest); };
+});
+const fallbackWorks = async (page) => {
+  await page.locator('#designer').scrollIntoViewIfNeeded();
+  await page.waitForSelector('#designer-fallback:not([hidden])', { timeout: 10000 });
+  check((await page.textContent('#designer-fallback')).trim() === "The 3D preview isn't available on this device. You can still send your design below.", 'wrong message');
+  await page.click('#get-quote');
+  await page.waitForFunction(() => { const top = document.querySelector('#contact').getBoundingClientRect().top; return top > -5 && top < 200; });
+};
+test('home designer fallback without 3D', { path: HOME, before: noWebGl }, async (page) => {
+  await fallbackWorks(page);
+  check((await page.inputValue('#message')).includes('#E8502A'), 'the design was not carried into the form');
+});
+test('home designer fallback when 3D files are blocked', { path: HOME, before: (context) => context.route(/three/, (route) => route.abort()) }, fallbackWorks);
+test('home designer large logo', { path: HOME }, async (page) => {
+  await openDesigner(page);
+  await page.setInputFiles('#logo-upload', { name: 'big.png', mimeType: 'image/png', buffer: Buffer.alloc(5 * 1024 * 1024 + 1) });
+  check(/under 5 ?MB/.test(await page.textContent('#logo-info')), 'no message about the size');
+});
 
 async function runTest(browser, origin, { name, options, run }) {
   const context = await browser.newContext({
