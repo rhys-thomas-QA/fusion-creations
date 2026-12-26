@@ -62,7 +62,7 @@
       .then(() => loadScript('https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js'))
       .then(() => loadScript('https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js'))
       .catch(() => {}) // designer.js shows the fallback when three.js is missing.
-      .then(() => loadScript('js/designer.js?v=20261226-1'))
+      .then(() => loadScript('js/designer.js?v=20261226-2'))
       .catch(() => window.fcShowDesignerFallback());
     return loading;
   }

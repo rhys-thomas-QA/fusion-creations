@@ -3,6 +3,8 @@
   // SHARED STATE
   // =============================================
   let logoImage = null;
+  let logoFile = null;      // the file behind the logo in the preview
+  let attachedFile = null;  // the file the designer last put in the quote form
   let logoTrimBounds = null;
   let removeWhiteBg = true;
   let logoScale = 1.0;    // 0.3 to 2.0
@@ -398,7 +400,7 @@
 
   whiteBgToggle.addEventListener('change', () => {
     removeWhiteBg = whiteBgToggle.checked;
-    if (fileInput.files && fileInput.files[0]) processUploadedImage(fileInput.files[0]);
+    if (logoFile) processUploadedImage(logoFile);
   });
 
   // --- Logo upload ---
@@ -436,6 +438,7 @@
       logoInfo.textContent = 'That file is too big. Please use a logo under 5 MB.';
       return;
     }
+    logoFile = file;
     logoInfo.textContent = file.name;
     logoRemove.classList.remove('hidden');
     dropzone.classList.add('has-logo');
@@ -455,6 +458,7 @@
   logoRemove.addEventListener('click', (e) => {
     e.stopPropagation();
     logoImage = null;
+    logoFile = null;
     logoTrimBounds = null;
     fileInput.value = '';
     logoInfo.textContent = 'or drag one here';
@@ -474,17 +478,38 @@
     link.click();
   });
 
+  // Puts the preview's logo in the quote form. Returns false if the form has no logo to send.
+  function attachLogo() {
+    const field = document.getElementById('logo-file');
+    if (!field) return false;
+    const current = field.files[0];
+    const ours = current && attachedFile && current.name === attachedFile.name
+      && current.size === attachedFile.size && current.lastModified === attachedFile.lastModified;
+    if (current && !ours) return true; // Keep a file the visitor chose in the form.
+    try {
+      const files = new DataTransfer();
+      if (logoFile) files.items.add(logoFile);
+      field.files = files.files;
+    } catch (error) {
+      return false; // Older browsers can't fill in a file field.
+    }
+    attachedFile = logoFile;
+    field.dispatchEvent(new Event('change', { bubbles: true }));
+    return field.files.length > 0;
+  }
+
   // Get a quote
   quoteBtn.addEventListener('click', (e) => {
     e.preventDefault();
     const msg = document.getElementById('message');
     const personalisation = document.getElementById('personalisation');
+    const attached = attachLogo();
 
     if (personalisation) personalisation.value = 'yes';
 
     if (msg) {
       const text = [primaryText, secondaryText].filter(Boolean).join(' ');
-      const logoNote = logoImage ? 'Logo attached in preview' : 'No logo uploaded';
+      const logoNote = logoFile ? `Logo: ${logoFile.name}${attached ? '' : ' (I will send this separately)'}` : 'No logo uploaded';
       msg.value = `Hi, I'd like a quote for custom ID card holders.\n\nText: ${text}\nHolder colour: ${holderColour.toUpperCase()}\nDetail colour: ${detailColour.toUpperCase()}\n${logoNote}\n\nLooking forward to hearing from you!`;
     }
     document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });

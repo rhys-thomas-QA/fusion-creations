@@ -295,6 +295,56 @@ test('home designer large logo', { path: HOME }, async (page) => {
   check(/under 5 ?MB/.test(await page.textContent('#logo-info')), 'no message about the size');
 });
 
+// A real 1x1 PNG, so the designer can draw it.
+const logo = (name) => ({ name, mimeType: 'image/png', buffer: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64') });
+// The logo and message exactly as the browser would submit them.
+const submitted = (page) => page.evaluate(() => {
+  const data = new FormData(document.querySelector('form[name="contact"]'));
+  return { file: data.get('logo_file').name, bytes: data.get('logo_file').size, message: data.get('message') };
+});
+test('home designer sends the logo with the quote', { path: HOME }, async (page) => {
+  await openDesigner(page);
+  await page.setInputFiles('#logo-upload', logo('acme.png'));
+  await page.click('#get-quote');
+  let sent = await submitted(page);
+  check(sent.file === 'acme.png' && sent.bytes === logo('').buffer.length, `sent "${sent.file}", ${sent.bytes} bytes`);
+  check(sent.message.includes('Logo: acme.png') && !sent.message.includes('attached in preview'), sent.message);
+  await page.setInputFiles('#logo-upload', logo('newer.png'));
+  await page.click('#get-quote');
+  check((await submitted(page)).file === 'newer.png', 'a changed logo was not updated');
+  await page.click('#logo-remove');
+  await page.click('#get-quote');
+  sent = await submitted(page);
+  check(!sent.file && sent.message.includes('No logo uploaded'), `a removed logo was still sent: "${sent.file}"`);
+});
+test('home designer sends a dropped logo', { path: HOME }, async (page) => {
+  await openDesigner(page);
+  await page.evaluate(() => {
+    const data = new DataTransfer();
+    data.items.add(new File(['logo'], 'dropped.png', { type: 'image/png' }));
+    document.getElementById('logo-dropzone').dispatchEvent(new DragEvent('drop', { dataTransfer: data, bubbles: true, cancelable: true }));
+  });
+  await page.click('#get-quote');
+  check((await submitted(page)).file === 'dropped.png', 'the dropped logo was not sent');
+});
+test('home designer keeps a file chosen in the form', { path: HOME }, async (page) => {
+  await openDesigner(page);
+  await page.setInputFiles('#logo-file', { name: 'artwork.pdf', mimeType: 'application/pdf', buffer: Buffer.from('pdf') });
+  await page.setInputFiles('#logo-upload', logo('acme.png'));
+  await page.click('#get-quote');
+  check((await submitted(page)).file === 'artwork.pdf', 'the file chosen in the form was replaced');
+  await page.click('#logo-remove');
+  await page.click('#get-quote');
+  check((await submitted(page)).file === 'artwork.pdf', 'the file chosen in the form was removed');
+});
+test('home designer is honest when a logo cannot be attached', { path: HOME }, async (page) => {
+  await openDesigner(page);
+  await page.setInputFiles('#logo-upload', logo('acme.png'));
+  await page.evaluate(() => { window.DataTransfer = undefined; });
+  await page.click('#get-quote');
+  check((await submitted(page)).message.includes('Logo: acme.png (I will send this separately)'), 'the message does not say the logo is missing');
+});
+
 for (const [label, action] of [['product', 'Get a Free Mock-up'], ['event', 'Request a Quote']]) {
   const route = PAGES[label];
   test(`${label} copy unchanged`, { path: route }, async (page) => {
