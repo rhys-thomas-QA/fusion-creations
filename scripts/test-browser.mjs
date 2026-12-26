@@ -174,16 +174,19 @@ test('home client picker', { path: HOME }, async (page) => {
   check(await page.inputValue('#holder-colour') === '#254a72', 'holder colour did not follow');
   same(await page.$$eval('#desk-photos img:not([aria-hidden])', (all) => all.map((el) => el.dataset.client)), ['amex'], 'photo read by screen readers');
 });
-const slowPhotos = (context) => context.route(/desk-(amex|drivescore)/, async (route) => {
-  await new Promise((resolve) => setTimeout(resolve, 800));
-  await route.continue();
-});
-test('home last client wins', { path: HOME, before: slowPhotos }, async (page) => {
+// Holds the other photos back until the test lets them through, however busy the computer is.
+const releasePhotos = new WeakMap();
+const heldPhotos = async (context) => {
+  const released = new Promise((resolve) => releasePhotos.set(context, resolve));
+  await context.route(/desk-(amex|drivescore)/, async (route) => { await released; await route.continue(); });
+};
+test('home last client wins', { path: HOME, before: heldPhotos }, async (page) => {
   await page.evaluate(watchPhotos);
   await pick(page, 'amex');
   await pick(page, 'drivescore');
   await page.waitForTimeout(300);
   check(await page.locator('#desk-photos img[data-client="clearscore"]').evaluate((el) => getComputedStyle(el).opacity === '1'), 'old photo left before the new one arrived');
+  releasePhotos.get(page.context())();
   await photoShows(page, 'drivescore');
   check(!(await page.evaluate(() => [...window.shown])).includes('amex'), 'the skipped photo flashed up');
 });

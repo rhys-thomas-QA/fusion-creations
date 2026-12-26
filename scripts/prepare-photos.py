@@ -18,7 +18,7 @@ ADS = Path("videos/fc-ad-creatives/public/assets")
 DESK = {
     "clearscore": ("DSC00204", (829, 1184, 756), (800, 1090, 165)),
     "amex": ("DSC00191", (819, 1135, 853), (745, 1010, 185)),
-    "drivescore": ("DSC00178", (807, 1097, 686), (801, 1090, 175)),
+    "drivescore": ("DSC00178", (807, 1097, 686), (801, 1090, 232)),
 }
 
 
