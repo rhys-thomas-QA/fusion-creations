@@ -327,6 +327,16 @@ test('home designer sends a dropped logo', { path: HOME }, async (page) => {
   await page.click('#get-quote');
   check((await submitted(page)).file === 'dropped.png', 'the dropped logo was not sent');
 });
+test('home designer handles files without an image label', { path: HOME }, async (page) => {
+  await openDesigner(page);
+  await page.setInputFiles('#logo-upload', { ...logo('plain.PNG'), mimeType: '' });
+  await page.click('#get-quote');
+  check((await submitted(page)).file === 'plain.PNG', 'an image with no label was ignored');
+  await page.setInputFiles('#logo-upload', { name: 'artwork.pdf', mimeType: 'application/pdf', buffer: Buffer.from('pdf') });
+  check(/PNG, JPG or SVG/.test(await page.textContent('#logo-info')), 'no message about the file type');
+  await page.click('#get-quote');
+  check((await submitted(page)).file === 'plain.PNG', 'the logo still in the preview was lost');
+});
 test('home designer keeps a file chosen in the form', { path: HOME }, async (page) => {
   await openDesigner(page);
   await page.setInputFiles('#logo-file', { name: 'artwork.pdf', mimeType: 'application/pdf', buffer: Buffer.from('pdf') });

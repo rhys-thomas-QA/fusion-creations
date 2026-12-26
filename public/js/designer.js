@@ -433,7 +433,12 @@
   }
 
   function handleFile(file) {
-    if (!file || !file.type.startsWith('image/')) return;
+    if (!file) return;
+    // Some browsers leave the type blank, so the file name counts too.
+    if (!file.type.startsWith('image/') && !/\.(png|jpe?g|svg|webp|gif)$/i.test(file.name)) {
+      logoInfo.textContent = 'Please use a PNG, JPG or SVG here. You can add other files to the quote form.';
+      return;
+    }
     if (file.size > 5 * 1024 * 1024) {
       logoInfo.textContent = 'That file is too big. Please use a logo under 5 MB.';
       return;
